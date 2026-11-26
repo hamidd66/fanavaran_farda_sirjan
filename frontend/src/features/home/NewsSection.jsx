@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { FaNewspaper, FaWandMagicSparkles } from "react-icons/fa6";
 
-import { newsSectionImages, newsSectionList } from "constants/ui";
+import { newsSectionImages, newsSectionList } from "constants/ui/home";
 import "./newsSection.css"
 
 function NewsSectionImage() {

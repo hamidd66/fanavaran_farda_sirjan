@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 
 import styles from './mainSidebar.module.css';
 import { useMainOffcanvas } from 'hooks/store';
-import { navLinks } from 'constants/ui';
+import { navLinks } from 'constants/ui/home';
 import { FaXmark } from 'react-icons/fa6';
 
 const MainSidebar = () => {

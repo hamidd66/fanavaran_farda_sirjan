@@ -4,7 +4,7 @@ import { FaBars } from 'react-icons/fa6';
 import { Link, useNavigate } from 'react-router-dom'
 
 import styles from './mainHeader.module.css'
-import { navLinks } from 'constants/ui';
+import { navLinks } from 'constants/ui/home';
 import { useGetUser } from 'hooks/user';
 
 function MainHeader() {

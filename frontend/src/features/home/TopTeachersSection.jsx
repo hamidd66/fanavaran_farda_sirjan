@@ -3,6 +3,7 @@ import { Ratio } from "react-bootstrap";
 
 import { getPublicTeachers } from "services/user"
 import "./topTeachersSection.css"
+import { Link } from "react-router-dom";
 
 function TopTeachersSection() {
     const { data: teachers, isPending, isError } = useQuery({
@@ -30,29 +31,31 @@ function TopTeachersSection() {
                         {teachers?.users?.map(teacher => (
                             <div className="col-12 col-sm-6 col-lg-3" key={teacher.id}>
                                 <article className="performer-card h-100">
-                                    {/* <div className="performer-card-top">
-                                        <div className="performer-icon">
-                                            <i className={`bi ${teacher.icon}`}></i>
+                                    <Link to={`/user-details/${teacher.id}`} className="d-block">
+                                        {/* <div className="performer-card-top">
+                                            <div className="performer-icon">
+                                                <i className={`bi ${teacher.icon}`}></i>
+                                            </div>
+                                            <div className="performer-score">
+                                                <i className="bi bi-star-fill"></i>
+                                                <span>{teacher.score}</span>
+                                            </div>
+                                        </div> */}
+
+                                        <div className="performer-avatar-wrap">
+                                            <Ratio prefix="1x1">
+                                                <img src={teacher.files[0].url} alt={teacher.person.first_name} className="performer-avatar" />
+                                            </Ratio>
                                         </div>
-                                        <div className="performer-score">
-                                            <i className="bi bi-star-fill"></i>
-                                            <span>{teacher.score}</span>
-                                        </div>
-                                    </div> */}
 
-                                    <div className="performer-avatar-wrap">
-                                        <Ratio prefix="1x1">
-                                            <img src={teacher.files[0].url} alt={teacher.person.first_name} className="performer-avatar" />
-                                        </Ratio>
-                                    </div>
+                                        <h3 className="performer-name">{teacher.person.first_name + " " + teacher.person.last_name}</h3>
+                                        <p className="performer-field">{teacher.person.job_title}</p>
 
-                                    <h3 className="performer-name">{teacher.person.first_name + " " + teacher.person.last_name}</h3>
-                                    <p className="performer-field">{teacher.person.job_title}</p>
-
-                                    {/* <div className="performer-meta">
-                                        <i className="bi bi-chat-square-text"></i>
-                                        <span>{teacher.votes}</span>
-                                    </div> */}
+                                        {/* <div className="performer-meta">
+                                            <i className="bi bi-chat-square-text"></i>
+                                            <span>{teacher.votes}</span>
+                                        </div> */}
+                                    </Link>
                                 </article>
                             </div>
                         ))}

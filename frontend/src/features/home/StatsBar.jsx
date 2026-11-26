@@ -1,4 +1,4 @@
-import { Statistics } from "constants/ui"
+import { Statistics } from "constants/ui/home"
 import "./statsBar.css"
 
 function StatsBar() {

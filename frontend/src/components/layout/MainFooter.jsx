@@ -1,5 +1,5 @@
 import { BsFillGeoAltFill, BsFillPatchCheckFill, BsFillTelephoneFill, BsInstagram, BsShieldCheck } from "react-icons/bs"
-import { footerLinks } from "constants/ui"
+import { footerLinks } from "constants/ui/home"
 import { Link } from "react-router-dom"
 import "./mainFooter.css"
 

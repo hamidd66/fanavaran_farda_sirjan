@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom"
-import { BsBoxArrowRight, BsChevronDown, BsChevronUp, BsFillGearFill, BsFillPatchCheckFill, BsGrid1X2Fill, BsPerson } from "react-icons/bs";
+import { BsBoxArrowRight, BsChevronDown, BsChevronUp, BsFillGearFill, BsFillPatchCheckFill, BsGrid1X2Fill } from "react-icons/bs";
 import { FaXmark } from "react-icons/fa6";
 import toast from "react-hot-toast";
 
 import { setStorage } from "utils/storage";
-import { accessibleItems } from "constants/ui";
+import { accessibleItems } from "constants/ui/panel";
 import { roles } from "constants/enums";
 import { logoutCurrent } from "services/user";
 import "./panelSidebar.css"
@@ -32,7 +32,7 @@ function PanelSidebar({ user, refetch, sidebarOpen, setSidebarOpen }) {
     }, [location.pathname, openGroupList]);
 
     useEffect(() => {
-        setStorage("lastPanel", panelName);
+        if (panelName) setStorage("lastPanel", panelName);
     }, [location.pathname]);
 
     const handleMobileNavClick = () => {

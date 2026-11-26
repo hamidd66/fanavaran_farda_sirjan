@@ -49,3 +49,8 @@ export const roles = {
   parent: "والدین",
   user: "کاربر",
 }
+
+export const genders = {
+  male: "مرد",
+  female: "زن",
+}

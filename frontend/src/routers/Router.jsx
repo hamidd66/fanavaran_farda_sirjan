@@ -10,7 +10,7 @@ import AdminDashboard from "pages/admin/adminDashboard"
 import TeacherDashboard from "pages/teacher/TeacherDashboard"
 import StudentDashboard from "pages/student/StudentDashboard"
 import LoginPage from "pages/public/LoginPage"
-import AdminTeachers from "pages/admin/AdminTeachers"
+import UserDetailsPage from "pages/public/UserDetailsPage"
 
 function Router() {
 
@@ -19,29 +19,29 @@ function Router() {
             <Route element={<MainLayout />}>
                 <Route index element={<HomePage />} />
                 <Route path="/login" element={<LoginPage />} />
+                <Route path="/user-details/:id" element={<UserDetailsPage />} />
             </Route>
 
-                <Route path="/panel" element={<PanelLayout />}>
+            <Route path="/panel" element={<PanelLayout />}>
 
-                    <Route index element={<DefaultPanelRedirect />} />
+                <Route index element={<DefaultPanelRedirect />} />
 
-                    <Route path="admin" element={<RoleGuard role="admin" />}>
-                        <Route index element={<Navigate to="dashboard" replace />} />
-                        <Route path="dashboard" element={<AdminDashboard />} />
-                        <Route path="teachers" element={<AdminTeachers />} />
-                    </Route>
-
-                    <Route path="teacher" element={<RoleGuard role="teacher" />}>
-                        <Route index element={<Navigate to="dashboard" replace />} />
-                        <Route path="dashboard" element={<TeacherDashboard />} />
-                    </Route>
-
-                    <Route path="student" element={<RoleGuard role="student" />}>
-                        <Route index element={<Navigate to="dashboard" replace />} />
-                        <Route path="dashboard" element={<StudentDashboard />} />
-                    </Route>
-
+                <Route path="admin" element={<RoleGuard role="admin" />}>
+                    <Route index element={<Navigate to="dashboard" replace />} />
+                    <Route path="dashboard" element={<AdminDashboard />} />
                 </Route>
+
+                <Route path="teacher" element={<RoleGuard role="teacher" />}>
+                    <Route index element={<Navigate to="dashboard" replace />} />
+                    <Route path="dashboard" element={<TeacherDashboard />} />
+                </Route>
+
+                <Route path="student" element={<RoleGuard role="student" />}>
+                    <Route index element={<Navigate to="dashboard" replace />} />
+                    <Route path="dashboard" element={<StudentDashboard />} />
+                </Route>
+
+            </Route>
 
             <Route path="*" element={<h1>صفحه موردنظر پیدا نشد!</h1>} />
         </Routes >

@@ -1,4 +1,4 @@
-import { whyUsItems } from "constants/ui"
+import { whyUsItems } from "constants/ui/home"
 import "./whyUsSection.css"
 
 function WhyUsSection() {

@@ -9,3 +9,5 @@ export const registerStudent = async data => await api.post("/user/register/stud
 export const getPublicTeachers = async () => await api.get("/user/public?roles=teacher");
 
 export const logoutCurrent = async () => await api.post("/user/logout-current");
+
+export const getUserById = async ({ queryKey }) => await api.get(`/user/${queryKey[1]}`);

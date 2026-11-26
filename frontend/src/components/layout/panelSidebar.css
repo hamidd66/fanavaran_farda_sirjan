@@ -38,6 +38,7 @@
   bottom: 0;
   width: var(--admin-sidebar-width);
   overflow-y: auto;
+  overflow-x: hidden;
   border-left: 1px solid rgba(255, 255, 255, 0.08);
   background: linear-gradient(180deg, #171735 0%, #101126 100%);
   color: #ffffff;
