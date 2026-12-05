@@ -6,13 +6,15 @@ import MainLayout from "layouts/public/MainLayout"
 import PanelLayout from "layouts/panel/PanelLayout"
 
 import HomePage from "pages/public/HomePage"
-import AdminDashboard from "pages/admin/adminDashboard"
+import AdminDashboard from "pages/admin/AdminDashboard"
 import TeacherDashboard from "pages/teacher/TeacherDashboard"
 import StudentDashboard from "pages/student/StudentDashboard"
 import LoginPage from "pages/public/LoginPage"
 import UserDetailsPage from "pages/public/UserDetailsPage"
-import AdminStudents from "pages/admin/AdminStudents"
-import AdminTeachers from "pages/admin/AdminTeachers"
+import StaffStudents from "pages/staff/StaffStudents"
+import StaffTeachers from "pages/staff/StaffTeachers"
+import OwnerDashboard from "pages/owner/OwnerDashboard"
+
 
 function Router() {
 
@@ -28,11 +30,18 @@ function Router() {
 
                 <Route index element={<DefaultPanelRedirect />} />
 
+                <Route path="owner" element={<RoleGuard role="owner" />}>
+                    <Route index element={<Navigate to="dashboard" replace />} />
+                    <Route path="dashboard" element={<OwnerDashboard />} />
+                    <Route path="students" element={<StaffStudents />} />
+                    <Route path="teachers" element={<StaffTeachers />} />
+                </Route>
+
                 <Route path="admin" element={<RoleGuard role="admin" />}>
                     <Route index element={<Navigate to="dashboard" replace />} />
                     <Route path="dashboard" element={<AdminDashboard />} />
-                    <Route path="students" element={<AdminStudents />} />
-                    <Route path="teachers" element={<AdminTeachers />} />
+                    <Route path="students" element={<StaffStudents />} />
+                    <Route path="teachers" element={<StaffTeachers />} />
                 </Route>
 
                 <Route path="teacher" element={<RoleGuard role="teacher" />}>

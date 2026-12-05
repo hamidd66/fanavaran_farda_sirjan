@@ -12,19 +12,19 @@ export const logoutCurrent = async () => await api.post("/user/logout-current");
 
 export const getUserById = async ({ queryKey }) => await api.get(`/user/${queryKey[1]}`);
 
-export const getStudentsByAdmin = async ({ queryKey }) => {
+export const getStudentsByStaff = async ({ queryKey }) => {
     const queryString = new URLSearchParams(queryKey[1]);
     return await api.get(`/user/?roles=student&${queryString}`)
 };
 
-export const getTeachersByAdmin = async ({ queryKey }) => {
+export const getTeachersByStaff = async ({ queryKey }) => {
     const queryString = new URLSearchParams(queryKey[1]);
     return await api.get(`/user/?roles=teacher&${queryString}`)
 };
 
-export const createStudentByAdmin = async data => await api.post('/user/admin/register/student', data);
+export const createStudentByStaff = async data => await api.post('/user/admin/register/student', data);
 
-export const createTeacherByAdmin = async formData => {
+export const createTeacherByStaff = async formData => {
     const data = JSON.parse(formData.get("data"));
     data.role_name = 'teacher';
     formData.set("data", JSON.stringify(data));
