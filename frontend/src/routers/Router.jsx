@@ -14,6 +14,7 @@ import UserDetailsPage from "pages/public/UserDetailsPage"
 import StaffStudents from "pages/staff/StaffStudents"
 import StaffTeachers from "pages/staff/StaffTeachers"
 import OwnerDashboard from "pages/owner/OwnerDashboard"
+import OwnerAdmins from "pages/owner/OwnerAdmins"
 
 
 function Router() {
@@ -35,6 +36,7 @@ function Router() {
                     <Route path="dashboard" element={<OwnerDashboard />} />
                     <Route path="students" element={<StaffStudents />} />
                     <Route path="teachers" element={<StaffTeachers />} />
+                    <Route path="admins" element={<OwnerAdmins />} />
                 </Route>
 
                 <Route path="admin" element={<RoleGuard role="admin" />}>

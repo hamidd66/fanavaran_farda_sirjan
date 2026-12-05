@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { educationLevelOptions, employmentStatusOptions, employmentTypeOptions, genderOptions, referralSourceOptions } from "constants/enums";
 import { FiUsers, FiUser, FiUserCheck, FiBookOpen, FiTrash2, FiCalendar, FiPhone, FiMail, FiMapPin, FiCreditCard, FiLogIn, FiPower, FiImage, FiClipboard, FiBook, FiBookmark, FiShare2, FiActivity, FiHeart, FiTool, FiShield, FiBriefcase } from "react-icons/fi";
 
+import { educationLevelOptions, employmentStatusOptions, employmentTypeOptions, genderOptions, referralSourceOptions } from "constants/enums";
 import { createTeacherByStaff, deleteUser, editUser, getTeachersByStaff } from "services/user";
 import { formatNumber } from "utils/number";
 import { formatGregorianToJalaliDate } from "utils/date";
@@ -11,7 +11,7 @@ import Table from "components/common/panel/Table";
 import HeadingSection from "components/common/panel/HeadingSection";
 import StatsOverview from "components/common/panel/StatsOverview";
 import TableFilters from "components/common/panel/TableFilters";
-import './adminStyle.css';
+import '../styles/panel.css';
 
 
 const detailsInformation = [
@@ -142,7 +142,7 @@ function StaffTeachers() {
         onSuccess: () => queryClient.refetchQueries({ queryKey: ['getTeachersByStaff'] })
     });
 
-    const { mutate: createTeacherMutate, error } = useMutation({
+    const { mutate: createTeacherMutate } = useMutation({
         mutationFn: createTeacherByStaff,
         onSuccess: () => queryClient.refetchQueries({ queryKey: ['getTeachersByStaff'] })
     });

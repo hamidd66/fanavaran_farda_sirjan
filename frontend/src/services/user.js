@@ -22,11 +22,24 @@ export const getTeachersByStaff = async ({ queryKey }) => {
     return await api.get(`/user/?roles=teacher&${queryString}`)
 };
 
+export const getAdminsByOwner = async ({ queryKey }) => {
+    const queryString = new URLSearchParams(queryKey[1]);
+    return await api.get(`/user/?roles=admin&${queryString}`)
+};
+
 export const createStudentByStaff = async data => await api.post('/user/admin/register/student', data);
 
 export const createTeacherByStaff = async formData => {
     const data = JSON.parse(formData.get("data"));
     data.role_name = 'teacher';
+    formData.set("data", JSON.stringify(data));
+
+    return await api.post('/user/admin/register/staff', formData)
+};
+
+export const createAdminByOwner = async formData => {
+    const data = JSON.parse(formData.get("data"));
+    data.role_name = 'admin';
     formData.set("data", JSON.stringify(data));
 
     return await api.post('/user/admin/register/staff', formData)

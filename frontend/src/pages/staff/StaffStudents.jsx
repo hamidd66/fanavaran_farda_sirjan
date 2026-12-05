@@ -11,7 +11,7 @@ import HeadingSection from 'components/common/panel/HeadingSection';
 import StatsOverview from 'components/common/panel/StatsOverview';
 import TableFilters from 'components/common/panel/TableFilters';
 import Table from 'components/common/panel/Table';
-import './adminStyle.css';
+import '../styles/panel.css';
 
 
 const detailsInformation = [
