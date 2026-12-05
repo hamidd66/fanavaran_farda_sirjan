@@ -12,6 +12,7 @@ import StudentDashboard from "pages/student/StudentDashboard"
 import LoginPage from "pages/public/LoginPage"
 import UserDetailsPage from "pages/public/UserDetailsPage"
 import AdminStudents from "pages/admin/AdminStudents"
+import AdminTeachers from "pages/admin/AdminTeachers"
 
 function Router() {
 
@@ -31,6 +32,7 @@ function Router() {
                     <Route index element={<Navigate to="dashboard" replace />} />
                     <Route path="dashboard" element={<AdminDashboard />} />
                     <Route path="students" element={<AdminStudents />} />
+                    <Route path="teachers" element={<AdminTeachers />} />
                 </Route>
 
                 <Route path="teacher" element={<RoleGuard role="teacher" />}>

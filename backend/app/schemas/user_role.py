@@ -6,6 +6,10 @@ from app.schemas.role import RoleOut
 from app.schemas.file_attachment import FileAttachmentSummary
 
 
+class UserRoleCreate(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+    role_name: str = Field(..., min_length=1, max_length=20)
+
 class UserRoleActionItem(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True)
     role_id: UUID

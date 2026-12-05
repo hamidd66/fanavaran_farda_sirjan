@@ -3,7 +3,7 @@ export const getDefaultPanel = user => {
         role => role.is_access && role.is_active
     );
 
-    return firstRole.name;
+    return firstRole?.name;
 };
 
 export const getActiveRole = (user, role) => {

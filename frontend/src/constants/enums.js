@@ -1,9 +1,9 @@
-export const GENDER_OPTIONS = [
+export const genderOptions = [
   { value: "male", label: "مرد" },
   { value: "female", label: "زن" },
 ];
 
-export const EDUCATION_LEVEL_OPTIONS = [
+export const educationLevelOptions = [
   { value: "illiterate", label: "بی‌سواد" },
   { value: "elementary_1", label: "پایه اول ابتدایی" },
   { value: "elementary_2", label: "پایه دوم ابتدایی" },
@@ -24,7 +24,7 @@ export const EDUCATION_LEVEL_OPTIONS = [
   { value: "doctorate", label: "دکتری" },
 ];
 
-export const REFERRAL_SOURCE_OPTIONS = [
+export const referralSourceOptions = [
   { value: "friend_referral", label: "معرفی دوستان یا آشنایان" },
   { value: "school_or_work", label: "مدرسه یا محل کار" },
   { value: "alumni", label: "هنرجویان قبلی" },
@@ -41,16 +41,32 @@ export const REFERRAL_SOURCE_OPTIONS = [
   { value: "other", label: "سایر" },
 ];
 
+export const employmentStatusOptions = [
+  { value: "active", label: "مشغول به همکاری" },
+  { value: "inactive", label: "پایان همکاری" },
+  { value: "suspended", label: "تعلیق موقت" },
+];
+
+export const employmentTypeOptions = [
+  { value: "full_time", label: "تمام‌وقت" },
+  { value: "part_time", label: "پاره‌وقت" },
+  { value: "contractual", label: "قراردادی" },
+  { value: "hourly", label: "ساعتی" },
+  { value: "project_based", label: "پروژه‌ای" },
+  { value: "volunteer", label: "داوطلبانه" },
+];
+
 export const roles = {
   owner: "مدیر",
   admin: "ادمین",
   teacher: "استاد",
   student: "هنرآموز",
-  parent: "والدین",
-  user: "کاربر",
-}
+  // parent: "والدین",
+  // user: "کاربر",
+};
 
 export const genders = {
   male: "مرد",
   female: "زن",
-}
+};
+

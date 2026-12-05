@@ -135,8 +135,8 @@ function Table({
         <>
             <div className="reusable-table-container">
                 <div className="reusable-table-responsive">
-                    <div className='d-flex justify-content-between py-4 px-4'>
-                        <h3>جدول اطلاعات</h3>
+                    <div className='d-flex flex-wrap gap-1 justify-content-between align-items-center py-4 px-4'>
+                        <h3 className='fw-bolder fs-5 m-0'>جدول اطلاعات</h3>
                         <Button className='px-5' onClick={() => setCreateData(true)}>افزودن</Button>
                     </div>
                     <table className="reusable-table text-center">

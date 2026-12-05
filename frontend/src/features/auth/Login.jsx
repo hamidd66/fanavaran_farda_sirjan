@@ -5,9 +5,13 @@ import { Button } from 'react-bootstrap';
 import toast from 'react-hot-toast';
 
 import { loginNationalCodePassword } from 'services/user';
-import { loginNationalCodePasswordFields } from 'constants/inputFields';
 import { areRequiredFieldsFilled, FormChangeHandler } from 'utils/form';
 import FormInput from 'components/forms/FormInput';
+
+export const loginNationalCodePasswordFields = [
+    { name: "national_code", type: "text", label: "کد ملی", placeholder: "3060000000", moreClasses: "letter-spacing-3 direction-ltr" },
+    { name: "password", type: "password", label: "رمز عبور", placeholder: "••••••••", moreClasses: "letter-spacing-3 direction-ltr" },
+];
 
 const initialForm = {
   national_code: '',

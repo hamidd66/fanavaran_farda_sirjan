@@ -37,6 +37,7 @@ from app.schemas.staff_profile import StaffUpdate, StaffCreate
 from app.schemas.person import PersonSelfCreate, PersonUpdate, PersonAdminCreate
 from app.schemas.student_profile import StudentCreate, StudentUpdate
 from app.schemas.file_attachment import FileAttachmentCreate
+from app.schemas.user_role import UserRoleCreate
 from app.enums.student_profile import StudentEducationalStatus
 from app.enums.staff_profile import StaffEmploymentStatus
 from app.enums.user import UserRoleEnum, UserSort
@@ -323,6 +324,19 @@ async def register_staff_by_admin(
         db.add(new_staff_profile)
         db.flush()
 
+        user_role_data = UserRoleCreate.model_validate(full_data).model_dump(exclude_unset=True, exclude_none=True)
+        db_role_staff = get_role_by_name(db, UserRoleEnum[user_role_data["role_name"]])
+        if not db_role_staff:
+            raise AppException(code=ResponseCode.RESOURCE_NOT_FOUND, message="role not found")
+
+        user_role = UserRole(
+            user_id=new_user.id,
+            role_id=db_role_staff.id,
+            assigned_by=new_user.id,
+            is_access=True
+        )
+        db.add(user_role)
+
         if avatar:
             attachments_data = FileAttachmentCreate(
                 items=[{
@@ -364,6 +378,10 @@ async def register_staff_by_admin(
         db.rollback()
         cleanup_pending_uploads(db)
         raise AppException(code=ResponseCode.RESOURCE_CONFLICT, message="User data conflicts with existing records") from e
+    except ValueError as e:
+        db.rollback()
+        cleanup_pending_uploads(db)
+        raise AppException(code=ResponseCode.VALIDATION_ERROR, message="Invalid enum value") from e
     except Exception as e:
         db.rollback()
         cleanup_pending_uploads(db)

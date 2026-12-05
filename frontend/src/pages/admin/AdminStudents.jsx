@@ -5,13 +5,14 @@ import { FiUsers, FiUser, FiUserCheck, FiBookOpen, FiTrash2, FiCalendar, FiPhone
 import { formatGregorianToJalaliDate } from 'utils/date';
 import { formatNumber } from 'utils/number';
 import { createStudentByAdmin, deleteUser, getStudentsByAdmin, editUser } from 'services/user';
-import { EDUCATION_LEVEL_OPTIONS, GENDER_OPTIONS, REFERRAL_SOURCE_OPTIONS } from 'constants/enums';
+import { educationLevelOptions, genderOptions, referralSourceOptions } from 'constants/enums';
 import useDebounce from 'hooks/useDebounce';
 import HeadingSection from 'components/common/panel/HeadingSection';
 import StatsOverview from 'components/common/panel/StatsOverview';
 import TableFilters from 'components/common/panel/TableFilters';
 import Table from 'components/common/panel/Table';
-import './adminStudents.css';
+import './adminStyle.css';
+
 
 const detailsInformation = [
     { name: "created_at", type: "date", label: "تاریخ ثبت نام", Icon: FiCalendar, color: "#4f46e5" },
@@ -27,13 +28,13 @@ const detailsInformation = [
     { name: "person.last_name", type: "text", label: "نام خانوادگی", Icon: FiUsers, color: "#4f46e5" },
     { name: "person.father_name", type: "text", label: "نام پدر", Icon: FiUsers, color: "#6366f1" },
     { name: "person.birth_date", type: "date", label: "تاریخ تولد", Icon: FiHeart, color: "#db2777" },
-    { name: "person.gender", type: "multiple", multiple: GENDER_OPTIONS, label: "جنسیت", Icon: FiUser, color: "#9333ea" },
+    { name: "person.gender", type: "multiple", multiple: genderOptions, label: "جنسیت", Icon: FiUser, color: "#9333ea" },
     { name: "person.address", type: "text", label: "آدرس محل زندگی", Icon: FiMapPin, color: "#ea580c" },
     { name: "person.admin_note", type: "text", label: "توضیحات اختصاصی", Icon: FiClipboard, color: "#d97706" },
     { name: "person.bio", type: "text", label: "بیو", Icon: FiBookOpen, color: "#0891b2" },
-    { name: "person.education_level", type: "multiple", multiple: EDUCATION_LEVEL_OPTIONS, label: "مقطع تحصیلی", Icon: FiBook, color: "#4f46e5" },
+    { name: "person.education_level", type: "multiple", multiple: educationLevelOptions, label: "مقطع تحصیلی", Icon: FiBook, color: "#4f46e5" },
     { name: "person.field_of_study", type: "text", label: "رشته تحصیلی", Icon: FiBookmark, color: "#0891b2" },
-    { name: "person.referral_source", type: "multiple", multiple: REFERRAL_SOURCE_OPTIONS, label: "طریقه آشنایی", Icon: FiShare2, color: "#d97706" },
+    { name: "person.referral_source", type: "multiple", multiple: referralSourceOptions, label: "طریقه آشنایی", Icon: FiShare2, color: "#d97706" },
     { name: "person.student_profile.educational_status", type: "text", label: "وضعیت تحصیلی", Icon: FiActivity, color: "#16a34a" },
     { name: "person.student_profile.parent_phone", type: "number", label: "شماره والدین", Icon: FiPhoneCall, color: "#0d9488" },
     { name: "specialties", type: "list", displayKey: "name", label: "مهارت ها", Icon: FiTool, color: "#9333ea" },
@@ -50,13 +51,13 @@ const editStudentFields = [
     { name: "last_name", path: "person.last_name", type: "text", label: "نام خانوادگی", placeholder: "نام خانوادگی", moreClasses: "" },
     { name: "father_name", path: "person.father_name", type: "text", label: "نام پدر", placeholder: "نام پدر", moreClasses: "" },
     { name: "birth_date", path: "person.birth_date", type: "date", label: "تاریخ تولد", placeholder: "انتخاب تاریخ تولد", moreClasses: "" },
-    { name: "gender", path: "person.gender", type: "list", label: "جنسیت", placeholder: "جنسیت", moreClasses: "", list: GENDER_OPTIONS },
+    { name: "gender", path: "person.gender", type: "list", label: "جنسیت", placeholder: "جنسیت", moreClasses: "", list: genderOptions },
     { name: "address", path: "person.address", type: "text", label: "آدرس", placeholder: "کرمان، ...", moreClasses: "" },
     { name: "admin_note", path: "person.admin_note", type: "text", label: "توضیحات اختصاصی", placeholder: "فقط برای شما قابل نمایش است", moreClasses: "" },
     { name: "bio", path: "person.bio", type: "text", label: "بیو", placeholder: "درباره شما", moreClasses: "" },
     { name: "field_of_study", path: "person.field_of_study", type: "text", label: "رشته تحصیلی", placeholder: "رشته آخرین سطح تحصیلی", moreClasses: "" },
-    { name: "education_level", path: "person.education_level", type: "list", label: "مقطع تحصیلی", placeholder: "آخرین سطح تحصیلات", moreClasses: "", list: EDUCATION_LEVEL_OPTIONS },
-    { name: "referral_source", path: "person.referral_source", type: "list", label: "طریقه آشنایی", placeholder: "روش آشنا شدن با مجموعه فناوران فردا", moreClasses: "", list: REFERRAL_SOURCE_OPTIONS },
+    { name: "education_level", path: "person.education_level", type: "list", label: "مقطع تحصیلی", placeholder: "آخرین سطح تحصیلات", moreClasses: "", list: educationLevelOptions },
+    { name: "referral_source", path: "person.referral_source", type: "list", label: "طریقه آشنایی", placeholder: "روش آشنا شدن با مجموعه فناوران فردا", moreClasses: "", list: referralSourceOptions },
     { name: "parent_phone", path: "person.student_profile.parent_phone", type: "text", label: "شماره تلفن پدر", placeholder: "09000000000", moreClasses: "direction-ltr letter-spacing-3" },
 ];
 
@@ -70,15 +71,15 @@ export const CreateStudentFields = [
     { name: "first_name", type: "text", label: "نام کوچک", placeholder: "نام", moreClasses: "" },
     { name: "last_name", type: "text", label: "نام خانوادگی", placeholder: "نام خانوادگی", moreClasses: "" },
     { name: "birth_date", type: "date", label: "تاریخ تولد", placeholder: "انتخاب تاریخ تولد", moreClasses: "" },
-    { name: "gender", type: "list", label: "جنسیت", placeholder: "جنسیت", moreClasses: "", list: GENDER_OPTIONS },
+    { name: "gender", type: "list", label: "جنسیت", placeholder: "جنسیت", moreClasses: "", list: genderOptions },
     { name: "admin_note", type: "text", label: "توضیحات اختصاصی", placeholder: "فقط برای شما قابل نمایش است", moreClasses: "" },
     { name: "father_name", type: "text", label: "نام پدر", placeholder: "نام پدر", moreClasses: "" },
     { name: "parent_phone", type: "text", label: "شماره تلفن پدر", placeholder: "09000000000", moreClasses: "letter-spacing-3 direction-ltr" },
     { name: "address", type: "text", label: "آدرس محل زندگی", placeholder: "کرمان، ...", moreClasses: "" },
     { name: "bio", type: "text", label: "بیو", placeholder: "درباره شما", moreClasses: "" },
     { name: "field_of_study", type: "text", label: "رشته تحصیلی", placeholder: "رشته آخرین سطح تحصیلی", moreClasses: "" },
-    { name: "education_level", type: "list", label: "آخرین سطح تحصیلات", placeholder: "آخرین سطح تحصیلات", moreClasses: "", list: EDUCATION_LEVEL_OPTIONS },
-    { name: "referral_source", type: "list", label: "روش آشنا شدن با مجموعه فناوران فردا", placeholder: "روش آشنا شدن", moreClasses: "", list: REFERRAL_SOURCE_OPTIONS },
+    { name: "education_level", type: "list", label: "آخرین سطح تحصیلات", placeholder: "آخرین سطح تحصیلات", moreClasses: "", list: educationLevelOptions },
+    { name: "referral_source", type: "list", label: "روش آشنا شدن با مجموعه فناوران فردا", placeholder: "روش آشنا شدن", moreClasses: "", list: referralSourceOptions },
 ];
 
 const statsOverviewItems = [
@@ -156,7 +157,7 @@ function AdminStudents() {
             <Table
                 data={studentsData?.users}
                 columns={studentTableColumns}
-                showActions={true}
+                showActions={!filterForm.is_deleted}
                 actions={['edit', 'delete']}
                 emptyMessage="هیچ هنرجویی با مشخصات وارد شده یافت نشد."
                 primaryField="person.full_name"

@@ -44,7 +44,7 @@ function TopTeachersSection() {
 
                                         <div className="performer-avatar-wrap">
                                             <Ratio prefix="1x1">
-                                                <img src={teacher.files[0].url} alt={teacher.person.first_name} className="performer-avatar" />
+                                                <img src={teacher.files[0]?.url} alt={teacher.person.first_name} className="performer-avatar" />
                                             </Ratio>
                                         </div>
 

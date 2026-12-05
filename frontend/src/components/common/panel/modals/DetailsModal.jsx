@@ -52,7 +52,7 @@ function DetailsModal({ isOpen, onClose, primaryInfo, list, data }) {
                                     break;
 
                                 case "number":
-                                    value = formatNumber(value, { locale: 'fa-IR' })
+                                    value = formatNumber(value, { locale: 'fa-IR', preserveLeadingZeros: true })
                                     break;
 
                                 case "multiple":

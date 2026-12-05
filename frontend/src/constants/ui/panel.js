@@ -1,7 +1,7 @@
 import { BsAwardFill, BsBarChartFill, BsCalendarWeekFill, BsCardText, BsClipboardCheckFill, BsFillMortarboardFill, BsFillPeopleFill, BsFillPersonCheckFill, BsGraphUpArrow, BsJournalCode, BsMortarboard, BsPersonGear, BsPersonWorkspace, BsWallet2, BsWindowStack } from "react-icons/bs"
 
 
-export const userSubItems = [
+export const members = [
     { label: "کاربران سیستم", icon: BsPersonGear, path: "users" },
     { label: "هنرجویان", icon: BsFillMortarboardFill, path: "students" },
     { label: "مدرسین", icon: BsPersonWorkspace, path: "teachers" },
@@ -28,7 +28,8 @@ export const otherNavItems = [
 ];
 
 export const accessibleItems = [
-    { role: "admin", groups: [{ title: "کاربران و اعضا", icon: BsFillPeopleFill, name: "userSubItems", items: userSubItems }, { title: "سایر آیتم‌ها", icon: BsCardText, name: "otherNavItems", items: otherNavItems }] },
+    { role: "owner", groups: [{ title: "کاربران و اعضا", icon: BsFillPeopleFill, name: "userSubItems", items: members }, { title: "سایر آیتم‌ها", icon: BsCardText, name: "otherNavItems", items: otherNavItems }] },
+    { role: "admin", groups: [{ title: "کاربران و اعضا", icon: BsFillPeopleFill, name: "userSubItems", items: members }, { title: "سایر آیتم‌ها", icon: BsCardText, name: "otherNavItems", items: otherNavItems }] },
     { role: "teacher", groups: [{ title: "دوره‌ها و کلاس‌ها", icon: BsJournalCode, name: "coursesClassesSubItems", items: coursesClassesSubItems }] },
     { role: "student", groups: [{ title: "مدیریت آموزشی", icon: BsMortarboard, name: "eduAcademicSubItems", items: eduAcademicSubItems }] },
 ];
