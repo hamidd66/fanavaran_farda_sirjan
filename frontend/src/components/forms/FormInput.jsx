@@ -1,3 +1,4 @@
+import { convertDigits } from "utils/number"
 import DropdownInput from "./DropdownInput"
 import ImagePicker from "./ImagePicker"
 import PersianDatePicker from "./PersianDatePicker"
@@ -5,7 +6,7 @@ import "./formInput.css"
 
 function FormInput({ label, name, type = "text", value = "", moreClasses = "", placeholder = "", changeHandler, list = [] }) {
     if (type === "file") return (
-        <ImagePicker image={value} changeHandler={changeHandler} />
+        <ImagePicker image={value} name={name} changeHandler={changeHandler} />
     )
     return (
         <div className="form-group">
@@ -18,9 +19,9 @@ function FormInput({ label, name, type = "text", value = "", moreClasses = "", p
                         id={name}
                         type={type}
                         name={name}
-                        className={`form-control${moreClasses ? " " + moreClasses : ""}`}
-                        placeholder={placeholder}
-                        value={value}
+                        className={`form-control ${moreClasses ?? ""}`}
+                        placeholder={convertDigits(placeholder, 'fa-IR')}
+                        value={convertDigits(value, 'fa-IR')}
                         onChange={changeHandler}
                     />
                 )}

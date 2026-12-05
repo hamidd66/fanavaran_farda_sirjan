@@ -83,10 +83,6 @@
   font-size: 0.75rem;
 }
 
-.admin-search input::placeholder {
-  color: #9ca3af;
-}
-
 .admin-search kbd {
   padding: 2px 6px;
   border: 1px solid #e5e7eb;

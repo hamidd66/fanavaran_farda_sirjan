@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { Navigate, Outlet } from 'react-router-dom'
 
 import { useGetUser } from 'hooks/user';
-import PanelHeader from 'components/layout/PanelHeader';
-import PanelSidebar from 'components/layout/PanelSidebar';
+import PanelHeader from 'components/layout/panel/PanelHeader';
+import PanelSidebar from 'components/layout/panel/PanelSidebar';
 import "./panelLayout.css"
 
 function PanelLayout() {

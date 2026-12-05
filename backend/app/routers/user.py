@@ -675,11 +675,11 @@ def get_users(
             
         if is_active is not None:
             query = query.filter(User.is_active == is_active)
-        if is_deleted is not None:
-            if is_deleted:
-                query = query.filter(User.deleted_at.is_not(None))
-            else:
-                query = query.filter(User.deleted_at.is_(None))
+        # if is_deleted is not None:
+        if is_deleted:
+            query = query.filter(User.deleted_at.is_not(None))
+        else:
+            query = query.filter(User.deleted_at.is_(None))
             
         if search:
             search_term = f"%{search}%"
@@ -813,7 +813,7 @@ def get_user_by_id(
         raise AppException(code=ResponseCode.INTERNAL_SERVER_ERROR, message="Failed to retrieve user profile") from e
 
 
-@router.patch("/{user_id}")
+@router.put("/{user_id}")
 async def update_user(
     user_id: UUID,
     data: str = Form(...),
@@ -918,6 +918,7 @@ async def update_user(
     except IntegrityError as e:
         db.rollback()
         cleanup_pending_uploads(db)
+        logger.exception("Failed to update user")
         raise AppException(code=ResponseCode.RESOURCE_CONFLICT, message="Input data conflicts with existing records") from e
     except Exception as e:
         db.rollback()
@@ -939,10 +940,10 @@ def toggle_active_status(
         if current_user_id == user_id:
             raise AppException(code=ResponseCode.BAD_REQUEST, message="You cannot change your active status")
         
-        db_user = get_user_data(db, User.id == user_id, User.is_deleted.is_(False))
+        db_user = get_user_data(db, User.id == user_id, User.deleted_at.is_(None))
         if not db_user:
             raise AppException(code=ResponseCode.USER_NOT_FOUND, message="User not found")
-        
+
         if db_user.is_active == data.is_active:
             raise AppException(code=ResponseCode.RESOURCE_CONFLICT, message=f"User status is already set to {data.is_active}")
 
@@ -980,7 +981,7 @@ def change_password(
         if not is_admin and current_user_id != user_id:
             raise AppException(code=ResponseCode.ACCESS_DENIED, message="Access denied")
         
-        db_user = get_user_data(db, User.id == user_id, User.is_deleted.is_(False))
+        db_user = get_user_data(db, User.id == user_id, User.deleted_at.is_(False))
         if not db_user:
             raise AppException(code=ResponseCode.USER_NOT_FOUND, message="User not found")
 
@@ -1032,7 +1033,7 @@ def toggle_user_soft_delete(
         current_admin_id = UUID(auth["payload"]["sub"])
         
         if current_admin_id == user_id:
-            raise AppException(code=ResponseCode.BAD_REQUEST, message="You cannot delete your own admin account")
+            raise AppException(code=ResponseCode.CANNOT_DELETE_OWN_ACCOUNT, message="You cannot delete your own admin account")
         
         db_user = get_user_data(db, User.id == user_id)
         if not db_user:
@@ -1047,7 +1048,7 @@ def toggle_user_soft_delete(
         db.commit()
 
         return success_response(
-            code=ResponseCode.UPDATED,
+            code=ResponseCode.DELETED,
             message="User soft-deleted successfully" if data.is_deleted else "User restored successfully",
             data={"user_id": user_id, "deleted_at": data.is_deleted},
         )

@@ -1,0 +1,241 @@
+/* Shared table styles: scoped to this component */
+.reusable-table-container {
+  background: #ffffff;
+  border-radius: var(--admin-radius-lg, 16px);
+  border: 1px solid var(--admin-border, #e2e8f0);
+  box-shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.05);
+  margin-top: 18px;
+  overflow: hidden;
+}
+
+.reusable-table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.reusable-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+  font-size: 0.875rem;
+}
+
+.reusable-table th {
+  background-color: #f8fafc;
+  color: #475569;
+  font-weight: 700;
+  padding: 14px 16px;
+  border-bottom: 1px solid #e2e8f0;
+  white-space: nowrap;
+}
+
+.reusable-table td {
+  padding: 13px 16px;
+  border-bottom: 1px solid #f1f5f9;
+  color: #1e293b;
+  vertical-align: middle;
+}
+
+.reusable-table tbody tr:hover td {
+  background-color: #f8fafc;
+}
+
+.reusable-table-clickable-row {
+  cursor: pointer;
+}
+
+.reusable-table-clickable-row:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: -2px;
+}
+
+.reusable-table-empty {
+  text-align: center;
+  padding: 40px !important;
+  color: #94a3b8;
+  font-size: 0.95rem;
+}
+
+.reusable-table-image,
+.reusable-table-image-placeholder {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #e2e8f0;
+  background: #f8fafc;
+  display: inline-flex;
+  vertical-align: middle;
+  align-items: center;
+  justify-content: center;
+}
+
+.reusable-table-image-placeholder {
+  color: #64748b;
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+.reusable-table-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 110px;
+  align-items: stretch;
+}
+
+.reusable-table-progress-track {
+  width: 100%;
+  height: 7px;
+  background: #e2e8f0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.reusable-table-progress-fill {
+  height: 100%;
+  border-radius: 10px;
+  transition: width 0.4s ease;
+}
+
+.reusable-table-progress>span {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #475569;
+}
+
+.reusable-table-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.reusable-table-actions-cell,
+.reusable-table-actions-header {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.reusable-table-actions {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+}
+
+.reusable-table-action {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.reusable-table-action.edit {
+  color: #d97706;
+  background: #fef3c7;
+  border-color: #fde68a;
+}
+
+.reusable-table-action.edit:hover {
+  background: #d97706;
+  color: #fff;
+}
+
+.reusable-table-action.delete {
+  color: #dc2626;
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+.reusable-table-action.delete:hover {
+  background: #dc2626;
+  color: #fff;
+}
+
+.student-table-inactive {
+  font-size: 0.72rem;
+  color: #ef4444;
+  font-weight: bold;
+}
+
+/* Responsive priority: lower number means the column is more important and stays longer */
+@media (max-width: 1200px) {
+
+  .reusable-table [data-priority="5"] {
+    display: none !important;
+  }
+}
+
+@media (max-width: 992px) {
+
+  .reusable-table [data-priority="4"],
+  .reusable-table [data-priority="5"] {
+    display: none !important;
+  }
+}
+
+@media (max-width: 768px) {
+
+  .reusable-table [data-priority="3"],
+  .reusable-table [data-priority="4"],
+  .reusable-table [data-priority="5"] {
+    display: none !important;
+  }
+}
+
+@media (max-width: 576px) {
+
+  .reusable-table [data-priority="2"],
+  .reusable-table [data-priority="3"],
+  .reusable-table [data-priority="4"],
+  .reusable-table [data-priority="5"] {
+    display: none !important;
+  }
+}
+
+@media (max-width: 768px) {
+
+  .reusable-table th,
+  .reusable-table td {
+    padding: 10px 12px;
+    font-size: 0.825rem;
+  }
+}
+
+/* Payment-status badges retained from the students table styling */
+.payment-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.payment-badge.paid {
+  background: rgba(16, 185, 129, 0.12);
+  color: #059669;
+}
+
+.payment-badge.partial {
+  background: rgba(245, 158, 11, 0.12);
+  color: #d97706;
+}
+
+.payment-badge.unpaid {
+  background: rgba(239, 68, 68, 0.12);
+  color: #dc2626;
+}
+
+.reusable-table-progress>span {
+  direction: ltr;
+  display: inline-block;
+}

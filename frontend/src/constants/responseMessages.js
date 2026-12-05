@@ -38,6 +38,7 @@ export const errorMessages = Object.freeze({
     USER_NATIONAL_CODE_ALREADY_EXISTS: "این کد ملی قبلاً ثبت شده است.",
     USER_PHONE_ALREADY_EXISTS: "این شماره تلفن قبلاً ثبت شده است.",
     USER_EMAIL_ALREADY_EXISTS: "این ایمیل قبلاً ثبت شده است.",
+    CANNOT_DELETE_OWN_ACCOUNT: "شما نمیتوانید حساب خود را حذف کنید.",
 
     // Course
     COURSE_NOT_FOUND: "دوره موردنظر پیدا نشد.",

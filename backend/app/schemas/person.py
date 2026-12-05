@@ -1,7 +1,7 @@
 from uuid import UUID
 from datetime import datetime, date
 from typing import Optional
-from pydantic import BaseModel, Field, ConfigDict, model_validator, AliasPath
+from pydantic import BaseModel, Field, ConfigDict, model_validator, AliasPath, computed_field
 from app.enums.user import ReferralSources
 from app.enums.person import Gender, EducationLevel
 
@@ -78,6 +78,12 @@ class PersonOut(BaseModel):
 
     staff_profile: Optional[StaffProfileOut] = None
     student_profile: Optional[StudentProfileOut] = None
+    
+    @computed_field
+    @property
+    def full_name(self) -> str:
+        return f"{self.first_name} {self.last_name}"
+    
     # specialties: Optional[list[UserSpecialtyOut]] = Field(None, validation_alias="user_specialties")
     # files: Optional[list[FileAttachmentSummary]] = Field(None, validation_alias="file_attachments")
 
@@ -91,3 +97,8 @@ class PersonPublic(BaseModel):
     gender: Gender
     bio: Optional[str] = None
     job_title: Optional[str] = Field(None, validation_alias=AliasPath("staff_profile", "job_title"))
+
+    @computed_field
+    @property
+    def full_name(self) -> str:
+        return f"{self.first_name} {self.last_name}"

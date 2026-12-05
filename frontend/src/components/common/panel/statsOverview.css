@@ -1,0 +1,304 @@
+.admin-stats-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin: 0 0 28px;
+}
+
+.admin-stat-card {
+    --card-color: #2563eb;
+    --card-color-dark: #1d4ed8;
+    --card-soft-color: #eff6ff;
+
+    position: relative;
+    height: 120px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 24px 24px 24px 26px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #ffffff 0%, var(--card-soft-color) 180%);
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    border-radius: 18px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.045), 0 1px 3px rgba(15, 23, 42, 0.03);
+    isolation: isolate;
+    transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.admin-stat-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: -1;
+    width: 6px;
+    height: 100%;
+    background: linear-gradient(180deg, var(--card-color) 0%, var(--card-color-dark) 100%);
+    border-radius: 0 18px 18px 0;
+    transition: width 0.28s ease;
+}
+
+.admin-stat-card::after {
+    content: "";
+    position: absolute;
+    left: -42px;
+    bottom: -58px;
+    width: 145px;
+    height: 145px;
+    background: var(--card-color);
+    opacity: 0.055;
+    border-radius: 50%;
+    pointer-events: none;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.admin-stat-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--card-color);
+    box-shadow: 0 12px 26px rgba(15, 23, 42, 0.08);
+}
+
+.admin-stat-card:hover::before {
+    width: 9px;
+}
+
+.admin-stat-card:hover::after {
+    opacity: 0.1;
+    transform: scale(1.18);
+}
+
+.admin-stat-info,
+.admin-stat-card .stat-card-info {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    min-width: 0;
+}
+
+.admin-stat-label,
+.admin-stat-card .stat-card-title {
+    color: #64748b;
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.6;
+    white-space: nowrap;
+    letter-spacing: 0.2px;
+    margin: 0;
+    order: 2;
+}
+
+.admin-stat-value,
+.admin-stat-card .stat-card-value {
+    color: #0f172a;
+    font-size: 1.9rem;
+    font-weight: 850;
+    line-height: 1;
+    letter-spacing: -1px;
+    direction: ltr;
+    unicode-bidi: isolate;
+    font-variant-numeric: tabular-nums;
+    margin: 0;
+    order: 1;
+}
+
+.admin-stat-icon-wrapper {
+    position: relative;
+    z-index: 2;
+    flex: 0 0 58px;
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--card-color-dark);
+    background: var(--card-soft-color);
+    border: 1px solid color-mix(in srgb, var(--card-color) 15%, transparent);
+    border-radius: 16px;
+    font-size: 27px;
+    box-shadow: 0 7px 16px color-mix(in srgb, var(--card-color) 12%, transparent);
+    transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.admin-stat-card:hover .admin-stat-icon-wrapper {
+    transform: scale(1.08) rotate(-4deg);
+    background: color-mix(in srgb, var(--card-color) 12%, #ffffff);
+    box-shadow: 0 10px 20px color-mix(in srgb, var(--card-color) 20%, transparent);
+}
+
+/* رنگ کارت‌ها بر اساس ترتیب یا کلاس */
+.admin-stat-card:nth-child(1),
+.admin-stat-card.blue {
+    --card-color: #2563eb;
+    --card-color-dark: #1d4ed8;
+    --card-soft-color: #eff6ff;
+}
+
+.admin-stat-card:nth-child(2),
+.admin-stat-card.green {
+    --card-color: #10b981;
+    --card-color-dark: #047857;
+    --card-soft-color: #ecfdf5;
+}
+
+.admin-stat-card:nth-child(3),
+.admin-stat-card.amber {
+    --card-color: #f59e0b;
+    --card-color-dark: #b45309;
+    --card-soft-color: #fffbeb;
+}
+
+.admin-stat-card:nth-child(4),
+.admin-stat-card.red {
+    --card-color: #ef4444;
+    --card-color-dark: #b91c1c;
+    --card-soft-color: #fef2f2;
+}
+
+@media (max-width: 1200px) {
+    .admin-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .admin-stats-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .admin-stat-card {
+        min-height: 124px;
+        padding: 20px;
+    }
+
+    .admin-stat-label,
+    .admin-stat-card .stat-card-title {
+        font-size: 13px;
+    }
+
+    .admin-stat-value,
+    .admin-stat-card .stat-card-value {
+        font-size: 28px;
+    }
+
+    .admin-stat-icon-wrapper {
+        flex-basis: 52px;
+        width: 52px;
+        height: 52px;
+        font-size: 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .admin-stat-card,
+    .admin-stat-card::before,
+    .admin-stat-card::after,
+    .admin-stat-icon-wrapper {
+        transition: none;
+    }
+
+    .admin-stat-card:hover {
+        transform: none;
+    }
+}
+
+/* کارت‌های آماری اختصاصی صفحات */
+.admin-users-page {
+    direction: rtl;
+    font-feature-settings: "ss01";
+}
+
+.admin-users-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.admin-user-stat-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    overflow: hidden;
+    padding: 20px 18px;
+    border: 1px solid #eef1f8;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 8px 25px rgba(25, 36, 72, 0.045);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.admin-user-stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 32px rgba(25, 36, 72, 0.09);
+}
+
+.admin-user-stat-card::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 4px;
+    height: 100%;
+}
+
+.admin-user-stat-card.purple::after {
+    background: linear-gradient(180deg, #6366f1, #4f46e5);
+}
+
+.admin-user-stat-card.green::after {
+    background: linear-gradient(180deg, #34d399, #10b981);
+}
+
+.admin-user-stat-card.orange::after {
+    background: linear-gradient(180deg, #fbbf24, #f59e0b);
+}
+
+.admin-user-stat-card.blue::after {
+    background: linear-gradient(180deg, #38bdf8, #0ea5e9);
+}
+
+.admin-user-stat-icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    border-radius: 16px;
+    font-size: 1.35rem;
+    box-shadow: inset 0 0 0 1px rgba(25, 36, 72, 0.04);
+}
+
+.admin-user-stat-card small {
+    display: block;
+    color: #64748b;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.2px;
+}
+
+.admin-user-stat-card strong {
+    display: block;
+    margin: 4px 0 3px;
+    color: #172033;
+    font-size: 1.7rem;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+    font-variant-numeric: tabular-nums;
+}
+
+.admin-user-stat-card p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 0.73rem;
+    line-height: 1.6;
+}

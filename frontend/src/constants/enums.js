@@ -1,6 +1,6 @@
 export const GENDER_OPTIONS = [
-    { value: "male", label: "مرد" },
-    { value: "female", label: "زن" },
+  { value: "male", label: "مرد" },
+  { value: "female", label: "زن" },
 ];
 
 export const EDUCATION_LEVEL_OPTIONS = [

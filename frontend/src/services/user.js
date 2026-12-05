@@ -4,10 +4,24 @@ export const getCurrentUser = async () => await api.get("/user/me");
 
 export const loginNationalCodePassword = async data => await api.post("/user/login/national-code-password", data);
 
-export const registerStudent = async data => await api.post("/user/register/student", data, { headers: { "Content-Type": 'multipart/form-data' } });
+export const registerStudent = async data => await api.post("/user/register/student", data);
 
 export const getPublicTeachers = async () => await api.get("/user/public?roles=teacher");
 
 export const logoutCurrent = async () => await api.post("/user/logout-current");
 
 export const getUserById = async ({ queryKey }) => await api.get(`/user/${queryKey[1]}`);
+
+export const getStudentsByAdmin = async ({ queryKey }) => {
+    const queryString = new URLSearchParams(queryKey[1]);
+    return await api.get(`/user/?roles=student&${queryString}`)
+}
+
+export const deleteUser = async id => {
+    const data = { "is_deleted": true };
+    return await api.patch(`/user/${id}/delete`, data);
+}
+
+export const editUser = async ({ id, data }) => await api.put(`/user/${id}`, data);
+
+export const createStudentByAdmin = async data => await api.post('/user/admin/register/student', data);

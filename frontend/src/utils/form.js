@@ -1,3 +1,5 @@
+import { convertDigits } from "./number";
+
 export const FormChangeHandler = setForm => (eventOrName, value) => {
     if (typeof eventOrName === 'string') {
         if (!eventOrName.trim()) return;
@@ -22,7 +24,7 @@ export const FormChangeHandler = setForm => (eventOrName, value) => {
             if (target.tagName === 'SELECT' && target.multiple) {
                 newValue = Array.from(target.selectedOptions, option => option.value);
             } else {
-                newValue = target.value;
+                newValue = convertDigits(target.value, "en-US");
             }
     }
 

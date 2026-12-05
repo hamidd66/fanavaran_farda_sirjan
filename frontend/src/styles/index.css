@@ -59,12 +59,13 @@
   line-height: 1.5;
 }
 
-html{
+html {
   background-color: var(--bg-page);
 }
 
 body {
   font-family: 'Vazirmatn Variable', sans-serif;
+  font-variant-alternates: stylistic(ss01);
   direction: rtl;
   background-color: var(--bg-page);
   min-height: 100dvh;
@@ -89,6 +90,7 @@ textarea,
 select {
   font-family: inherit;
 }
+
 /* 
 h1,
 h2 {
@@ -149,6 +151,10 @@ code {
   direction: ltr;
 }
 
+.direction-rtl {
+  direction: rtl;
+}
+
 .single-line {
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -163,6 +169,6 @@ code {
   cursor: pointer;
 }
 
-.letter-spacing-3{
+.letter-spacing-3 {
   letter-spacing: 3px;
 }

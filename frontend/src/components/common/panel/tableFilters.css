@@ -1,0 +1,301 @@
+.admin-table-container {
+    background: #ffffff;
+    border-radius: var(--admin-radius-lg, 16px);
+    border: 1px solid var(--admin-border, #e2e8f0);
+    box-shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.05);
+    margin-top: 18px;
+}
+
+.admin-filters-bar,
+.admin-search-filter-wrapper {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    column-gap: 14px;
+    width: 100%;
+    /* margin: 20px 0; */
+    /* padding: 16px 20px; */
+    background-color: #ffffff;
+    border-radius: var(--admin-radius-lg, 14px);
+    box-sizing: border-box;
+}
+
+.admin-filters-bar > div {
+    flex: 1 0 200px;
+    /* max-width: 400px; */
+}   
+
+.admin-search-box {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 220px;
+}
+
+.admin-search-box input {
+    width: 100%;
+    padding: 10px 42px 10px 14px;
+    border: 1px solid var(--admin-border, #e2e8f0);
+    border-radius: var(--admin-radius-md, 10px);
+    font-size: 0.875rem;
+    outline: none;
+    background-color: #f8fafc;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+}
+
+.admin-search-box input:focus {
+    border-color: var(--admin-accent, #3b82f6);
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+.admin-search-icon {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    pointer-events: none;
+    font-size: 1.15rem;
+}
+
+.admin-filter-select,
+.admin-select-box select,
+.admin-select-filter {
+    flex: 0 0 190px;
+    min-width: 160px;
+    padding: 10px 14px;
+    border: 1px solid var(--admin-border, #e2e8f0);
+    border-radius: var(--admin-radius-md, 10px);
+    font-size: 0.875rem;
+    outline: none;
+    background-color: #f8fafc;
+    color: #334155;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+}
+
+.admin-filter-select:focus,
+.admin-select-box select:focus,
+.admin-select-filter:focus {
+    border-color: var(--admin-accent, #3b82f6);
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+.admin-filters-bar.admin-filters-with-reset {
+    flex-wrap: wrap;
+}
+
+.search-and-reset-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.reset-filters-btn {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background-color: #f1f5f9;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+.reset-filters-btn .reset-icon {
+    font-size: 0.85rem;
+    transition: transform 0.3s ease;
+}
+
+.reset-filters-btn:hover {
+    background-color: #e2e8f0;
+    color: #0f172a;
+    border-color: #94a3b8;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.reset-filters-btn:hover .reset-icon {
+    transform: rotate(-90deg);
+}
+
+.reset-filters-btn:active {
+    transform: scale(0.97);
+}
+
+.admin-filters-bar.admin-filters-with-reset .reset-filters-btn {
+    order: 99;
+    margin-right: auto;
+    margin-left: 0;
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 18px;
+    background-color: #ffb269;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+.admin-filters-bar.admin-filters-with-reset .reset-filters-btn:hover {
+    background-color: #e2e8f0;
+    color: #0f172a;
+    border-color: #94a3b8;
+}
+
+.admin-filters-bar.admin-filters-with-reset .reset-icon {
+    font-size: 0.85rem;
+    transition: transform 0.3s ease;
+}
+
+.admin-filters-bar.admin-filters-with-reset .reset-filters-btn:hover .reset-icon {
+    transform: rotate(-180deg);
+}
+
+.admin-filters-bar.admin-filters-with-reset .reset-filters-btn:active {
+    transform: scale(0.97);
+}
+
+@media (max-width: 768px) {
+
+    .admin-filters-bar,
+    .admin-search-filter-wrapper {
+        padding: 14px;
+        margin: 16px 0;
+    }
+
+    .admin-search-box,
+    .admin-filter-select,
+    .admin-select-box select {
+        width: 100%;
+        flex: 1 1 100%;
+        min-width: 100%;
+    }
+}
+
+
+/* استایل مشترک و مدرن دکمه‌ها */
+.btn-action-base {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 16px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    white-space: nowrap;
+    box-sizing: border-box;
+    max-width: 200px;
+}
+
+.btn-action-base .action-icon {
+    font-size: 16px;
+}
+
+/* دکمه بازنشانی فیلترها (با رنگ متمایز نارجی/کهربایی مدرن) */
+.reset-filters-btn-full {
+    background-color: #fff7ed;
+    color: #ea580c;
+    border: 1.5px solid #fed7aa;
+}
+
+.reset-filters-btn-full:hover {
+    background-color: #ffedd5;
+    border-color: #fdba74;
+    color: #c2410c;
+    transform: translateY(-1px);
+}
+
+/* دکمه اکسل */
+.btn-export-excel {
+    background-color: #f0fdf4;
+    color: #16a34a;
+    border: 1.5px solid #bbf7d0;
+}
+
+.btn-export-excel:hover {
+    background-color: #dcfce7;
+    border-color: #86efac;
+    color: #15803d;
+    transform: translateY(-1px);
+}
+
+/* دکمه چاپ و PDF */
+.btn-export-print {
+    background-color: #fef2f2;
+    color: #dc2626;
+    border: 1.5px solid #fecaca;
+}
+
+.btn-export-print:hover {
+    background-color: #fee2e2;
+    border-color: #fca5a5;
+    color: #b91c1c;
+    transform: translateY(-1px);
+}
+
+
+/* ==============================================
+   ریسپانسیو: تبلت و صفحه‌های متوسط
+   ============================================== */
+@media (max-width: 992px) {
+    .enrollments-filter-row-secondary {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter-inputs-group {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .filter-actions-group {
+        width: 100%;
+        justify-content: stretch;
+    }
+
+    .filter-actions-group .btn-action-base {
+        flex: 1 1 0;
+    }
+}
+
+/* ==============================================
+   ریسپانسیو: موبایل
+   ============================================== */
+@media (max-width: 600px) {
+    .filter-inputs-group {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .filter-inputs-group .filter-item {
+        width: 100%;
+        min-width: 100%;
+    }
+
+    .filter-actions-group {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .filter-actions-group .btn-action-base {
+        width: 100%;
+        height: 42px;
+    }
+}

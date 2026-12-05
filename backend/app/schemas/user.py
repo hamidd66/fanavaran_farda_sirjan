@@ -21,7 +21,7 @@ class UserCreate(BaseSchemaCreate):
     email: Optional[EmailStr] = None
     password: str = Field(..., min_length=8, max_length=128)
 
-class UserUpdate(BaseModel):
+class UserUpdate(BaseSchemaCreate):
     model_config = ConfigDict(str_strip_whitespace=True)
     username: Optional[str] = Field(None, min_length=5, max_length=50)
     national_code: Optional[str] = Field(None, pattern=r"^\d{10}$")

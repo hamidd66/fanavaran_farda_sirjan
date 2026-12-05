@@ -1,7 +1,7 @@
 import { Outlet } from 'react-router-dom'
-import MainSidebar from 'components/layout/MainSidebar'
-import MainHeader from 'components/layout/MainHeader'
-import MainFooter from 'components/layout/MainFooter'
+import MainSidebar from 'components/layout/public/MainSidebar'
+import MainHeader from 'components/layout/public/MainHeader'
+import MainFooter from 'components/layout/public/MainFooter'
 
 function MainLayout() {
   return (
