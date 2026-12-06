@@ -1,17 +1,18 @@
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { FiUsers, FiUser, FiUserCheck, FiBookOpen, FiTrash2, FiCalendar, FiPhone, FiMail, FiMapPin, FiCreditCard, FiLogIn, FiPower, FiImage, FiClipboard, FiBook, FiBookmark, FiShare2, FiActivity, FiHeart, FiTool, FiShield, FiBriefcase } from "react-icons/fi";
+import { FiUsers, FiUser, FiUserCheck, FiBookOpen, FiTrash2, FiCalendar, FiPhone, FiMail, FiMapPin, FiCreditCard, FiLogIn, FiPower, FiImage, FiClipboard, FiBook, FiBookmark, FiShare2, FiActivity, FiPhoneCall, FiHeart, FiTool, FiShield } from "react-icons/fi";
 
-import { educationLevelOptions, employmentStatusOptions, employmentTypeOptions, genderOptions, referralSourceOptions } from "constants/enums";
-import { createAdminByOwner, deleteUser, editUser, getAdminsByOwner } from 'services/user';
-import { formatNumber } from "utils/number";
-import { formatGregorianToJalaliDate } from "utils/date";
+import { formatGregorianToJalaliDate } from 'utils/date';
+import { formatNumber } from 'utils/number';
+import { createStudentByStaff, deleteUser, getStudentsByStaff, editUser } from 'services/user';
+import { educationLevelOptions, genderOptions, referralSourceOptions } from 'constants/enums';
 import useDebounce from 'hooks/useDebounce';
 import HeadingSection from 'components/common/panel/HeadingSection';
 import StatsOverview from 'components/common/panel/StatsOverview';
 import TableFilters from 'components/common/panel/TableFilters';
 import Table from 'components/common/panel/Table';
 import '../styles/panel.css';
+
 
 const detailsInformation = [
     { name: "created_at", type: "date", label: "تاریخ ثبت نام", Icon: FiCalendar, color: "#4f46e5" },
@@ -34,17 +35,13 @@ const detailsInformation = [
     { name: "person.education_level", type: "multiple", multiple: educationLevelOptions, label: "مقطع تحصیلی", Icon: FiBook, color: "#4f46e5" },
     { name: "person.field_of_study", type: "text", label: "رشته تحصیلی", Icon: FiBookmark, color: "#0891b2" },
     { name: "person.referral_source", type: "multiple", multiple: referralSourceOptions, label: "طریقه آشنایی", Icon: FiShare2, color: "#d97706" },
-    { name: "person.staff_profile.employment_type", type: "multiple", multiple: employmentTypeOptions, label: "نوع اشتغال", Icon: FiBriefcase, color: "#2563eb" },
-    { name: "person.staff_profile.employment_status", type: "multiple", multiple: employmentStatusOptions, label: "وضعیت اشتغال", Icon: FiActivity, color: "#16a34a" },
-    { name: "person.staff_profile.job_title", type: "text", label: "عنوان شغلی", Icon: FiUserCheck, color: "#9333ea" },
-    { name: "person.staff_profile.card_number", type: "number", label: "شماره کارت", Icon: FiCreditCard, color: "#d97706" },
-    { name: "person.staff_profile.sheba_number", type: "number", label: "شماره شبا", Icon: FiCreditCard, color: "#0891b2" },
-    { name: "person.staff_profile.hire_date", type: "date", label: "تاریخ استخدام", Icon: FiCalendar, color: "#0d9488" },
+    { name: "person.student_profile.educational_status", type: "text", label: "وضعیت تحصیلی", Icon: FiActivity, color: "#16a34a" },
+    { name: "person.student_profile.parent_phone", type: "number", label: "شماره والدین", Icon: FiPhoneCall, color: "#0d9488" },
     { name: "specialties", type: "list", displayKey: "name", label: "مهارت ها", Icon: FiTool, color: "#9333ea" },
     { name: "roles", type: "list", displayKey: "title", label: "نقش ها", Icon: FiShield, color: "#dc2626" },
 ];
 
-const editAdminsFields = [
+const editStudentFields = [
     { name: "avatar", path: "files.0.url", type: "file", label: "", placeholder: "", moreClasses: "" },
     { name: "username", path: "username", type: "text", label: "نام کاربری", placeholder: "name1234", moreClasses: "direction-ltr" },
     { name: "national_code", path: "national_code", type: "text", label: "کد ملی", placeholder: "3060000000", moreClasses: "direction-ltr letter-spacing-3" },
@@ -61,36 +58,28 @@ const editAdminsFields = [
     { name: "field_of_study", path: "person.field_of_study", type: "text", label: "رشته تحصیلی", placeholder: "رشته آخرین سطح تحصیلی", moreClasses: "" },
     { name: "education_level", path: "person.education_level", type: "list", label: "مقطع تحصیلی", placeholder: "آخرین سطح تحصیلات", moreClasses: "", list: educationLevelOptions },
     { name: "referral_source", path: "person.referral_source", type: "list", label: "طریقه آشنایی", placeholder: "روش آشنا شدن با مجموعه فناوران فردا", moreClasses: "", list: referralSourceOptions },
-    { name: "employment_type", path: "person.staff_profile.employment_type", type: "list", label: "نوع اشتغال", placeholder: "نوع همکاری", moreClasses: "", list: employmentTypeOptions },
-    { name: "job_title", path: "person.staff_profile.job_title", type: "text", label: "عنوان شغلی", placeholder: "برنامه نویس", moreClasses: "" },
-    { name: "card_number", path: "person.staff_profile.card_number", type: "text", label: "شماره کارت", placeholder: "0000000000000000", moreClasses: "" },
-    { name: "sheba_number", path: "person.staff_profile.sheba_number", type: "text", label: "شماره شبا", placeholder: "000000000000000000000000", moreClasses: "" },
-    { name: "hire_date", path: "person.staff_profile.hire_date", type: "date", label: "تاریخ شروع به همکاری", placeholder: "انتخاب تاریخ شروع همکاری", moreClasses: "" },
+    { name: "parent_phone", path: "person.student_profile.parent_phone", type: "text", label: "شماره تلفن پدر", placeholder: "09000000000", moreClasses: "direction-ltr letter-spacing-3" },
 ];
 
-const createAdminFields = [
+const CreateStudentFields = [
     { name: "avatar", type: "file", label: "", placeholder: "", moreClasses: "" },
     { name: "username", type: "text", label: "نام کاربری", placeholder: "name1234", moreClasses: "direction-ltr" },
-    { name: "national_code", type: "text", label: "کد ملی", placeholder: "3060000000", moreClasses: "direction-ltr letter-spacing-3" },
-    { name: "phone", type: "text", label: "شماره تلفن", placeholder: "09000000000", moreClasses: "direction-ltr letter-spacing-3" },
+    { name: "national_code", type: "text", label: "کد ملی", placeholder: "3060000000", moreClasses: "letter-spacing-3 direction-ltr" },
+    { name: "phone", type: "text", label: "شماره تلفن", placeholder: "09000000000", moreClasses: "letter-spacing-3 direction-ltr" },
     { name: "email", type: "email", label: "ایمیل", placeholder: "name@example.com", moreClasses: "direction-ltr" },
     { name: "password", type: "password", label: "رمز عبور", placeholder: "••••••••", moreClasses: "letter-spacing-3 direction-ltr" },
     { name: "first_name", type: "text", label: "نام کوچک", placeholder: "نام", moreClasses: "" },
     { name: "last_name", type: "text", label: "نام خانوادگی", placeholder: "نام خانوادگی", moreClasses: "" },
-    { name: "father_name", type: "text", label: "نام پدر", placeholder: "نام پدر", moreClasses: "" },
     { name: "birth_date", type: "date", label: "تاریخ تولد", placeholder: "انتخاب تاریخ تولد", moreClasses: "" },
     { name: "gender", type: "list", label: "جنسیت", placeholder: "جنسیت", moreClasses: "", list: genderOptions },
-    { name: "address", type: "text", label: "آدرس", placeholder: "کرمان، ...", moreClasses: "" },
     { name: "admin_note", type: "text", label: "توضیحات اختصاصی", placeholder: "فقط برای شما قابل نمایش است", moreClasses: "" },
+    { name: "father_name", type: "text", label: "نام پدر", placeholder: "نام پدر", moreClasses: "" },
+    { name: "parent_phone", type: "text", label: "شماره تلفن پدر", placeholder: "09000000000", moreClasses: "letter-spacing-3 direction-ltr" },
+    { name: "address", type: "text", label: "آدرس محل زندگی", placeholder: "کرمان، ...", moreClasses: "" },
     { name: "bio", type: "text", label: "بیو", placeholder: "درباره شما", moreClasses: "" },
     { name: "field_of_study", type: "text", label: "رشته تحصیلی", placeholder: "رشته آخرین سطح تحصیلی", moreClasses: "" },
-    { name: "education_level", type: "list", label: "مقطع تحصیلی", placeholder: "آخرین سطح تحصیلات", moreClasses: "", list: educationLevelOptions },
-    { name: "referral_source", type: "list", label: "طریقه آشنایی", placeholder: "روش آشنا شدن با مجموعه فناوران فردا", moreClasses: "", list: referralSourceOptions },
-    { name: "employment_type", type: "list", label: "نوع اشتغال", placeholder: "نوع همکاری", moreClasses: "", list: employmentTypeOptions },
-    { name: "job_title", type: "text", label: "عنوان شغلی", placeholder: "برنامه نویس", moreClasses: "" },
-    { name: "card_number", type: "text", label: "شماره کارت", placeholder: "0000000000000000", moreClasses: "" },
-    { name: "sheba_number", type: "text", label: "شماره شبا", placeholder: "000000000000000000000000", moreClasses: "" },
-    { name: "hire_date", type: "date", label: "تاریخ شروع به همکاری", placeholder: "انتخاب تاریخ شروع همکاری", moreClasses: "" },
+    { name: "education_level", type: "list", label: "آخرین سطح تحصیلات", placeholder: "آخرین سطح تحصیلات", moreClasses: "", list: educationLevelOptions },
+    { name: "referral_source", type: "list", label: "روش آشنا شدن با مجموعه فناوران فردا", placeholder: "روش آشنا شدن", moreClasses: "", list: referralSourceOptions },
 ];
 
 const statsOverviewItems = [
@@ -100,7 +89,7 @@ const statsOverviewItems = [
     { title: "دوره‌های در حال برگزاری", value: "4", unit: "دوره", Icon: FiBookOpen, color: "#8b5cf6" },
 ];
 
-const adminsTableColumns = [
+const studentTableColumns = [
     { key: 'files.0.url', title: "عکس", type: 'image', order: 1, priority: 3, fallback: row => row.person?.first_name?.[0] || '؟', alt: row => row.person?.first_name?.[0] || '—' },
     { key: 'name', title: "نام", type: "text", order: 2, priority: 1, render: (_, row) => `${row.person?.first_name ?? ''} ${row.person?.last_name ?? ''}`.trim() || '—' },
     { key: "national_code", title: "کد ملی", type: "number", order: 3, priority: 2, format: value => formatNumber(value, { locale: "fa-IR" }) },
@@ -118,41 +107,42 @@ const tableFilters = [
 
 const initialFilterForm = { search: '', sort: 'newest', is_active: true, is_deleted: false, page: 1 };
 
-function OwnerAdmins() {
+function StudentManagementPage() {
     const [filterForm, setFilterForm] = useState(initialFilterForm);
     const debouncedSearch = useDebounce(filterForm.search, 400);
     const queryClient = useQueryClient();
 
-    const { data: adminsData } = useQuery({
-        queryKey: ['getAdminsByOwner', {
+    const { data: studentsData } = useQuery({
+        queryKey: ['getStudentsByStaff', {
             ...filterForm,
             search: debouncedSearch
         }],
-        queryFn: getAdminsByOwner
+        queryFn: getStudentsByStaff
     });
 
     const { mutate: deleteUserMutate } = useMutation({
         mutationFn: deleteUser,
-        onSuccess: () => queryClient.refetchQueries({ queryKey: ['getAdminsByOwner'] })
+        onSuccess: () => queryClient.refetchQueries({ queryKey: ['getStudentsByStaff'] })
     });
 
     const { mutate: editUserMutate } = useMutation({
         mutationFn: editUser,
-        onSuccess: () => queryClient.refetchQueries({ queryKey: ['getAdminsByOwner'] })
+        onSuccess: () => queryClient.refetchQueries({ queryKey: ['getStudentsByStaff'] })
     });
 
-    const { mutate: createAdminMutate } = useMutation({
-        mutationFn: createAdminByOwner,
-        onSuccess: () => queryClient.refetchQueries({ queryKey: ['getAdminsByOwner'] })
+    const { mutate: createStudentMutate } = useMutation({
+        mutationFn: createStudentByStaff,
+        onSuccess: () => queryClient.refetchQueries({ queryKey: ['getStudentsByStaff'] })
     });
 
     return (
         <div className="admin-page-container mt-4 my-5">
 
             <HeadingSection
-                title="مدیریت ادمین ها"
-                subTitle="مشاهده، ویرایش اطلاعات، سوابق تدریس و وضعیت ادمین ها"
+                title="مدیریت هنرجویان"
+                subTitle="مشاهده، ویرایش اطلاعات، سوابق آموزشی و وضعیت ثبت‌نام هنرجویان"
                 Icon={FiUsers}
+                // buttons={[{ text: "افزودن هنرجو", Icon: FiUserPlus, isActive: true, onClick: () => setIsAddModalOpen(true) }]}
             />
 
             <StatsOverview items={statsOverviewItems} />
@@ -165,25 +155,26 @@ function OwnerAdmins() {
             />
 
             <Table
-                data={adminsData?.users}
-                columns={adminsTableColumns}
+                data={studentsData?.users}
+                columns={studentTableColumns}
                 showActions={!filterForm.is_deleted}
                 actions={['edit', 'delete']}
-                emptyMessage="هیچ ادمینی با مشخصات وارد شده یافت نشد."
+                emptyMessage="هیچ هنرجویی با مشخصات وارد شده یافت نشد."
                 primaryField="person.full_name"
+                // rowStyle={student => ({ opacity: student.is_active ? 1 : 0.7 })}
 
-                editList={editAdminsFields}
+                editList={editStudentFields}
                 onEdit={editUserMutate}
 
                 detailsList={detailsInformation}
                 onDelete={deleteUserMutate}
 
-                createList={createAdminFields}
-                onCreate={createAdminMutate}
+                createList={CreateStudentFields}
+                onCreate={createStudentMutate}
             />
 
         </div>
-    )
+    );
 }
 
-export default OwnerAdmins
+export default StudentManagementPage

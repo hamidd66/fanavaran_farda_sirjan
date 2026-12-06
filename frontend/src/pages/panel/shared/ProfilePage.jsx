@@ -12,6 +12,7 @@ import { formatGregorianToJalaliDate } from "utils/date";
 import { formatNumber } from "utils/number";
 import FormInput from "components/forms/FormInput";
 import HeadingSection from "components/common/panel/HeadingSection"
+import "./profilePage.css"
 import "../styles/panel.css"
 
 
@@ -174,7 +175,7 @@ function ProfilePage() {
                                     {<item.Icon fontSize="18px" color={item.color} />}
                                 </div>
                                 <div className="detail-text-wrap">
-                                    <span className="detail-title">{item.label}</span>
+                                    <span>{item.label}</span>
                                     <span className="detail-value direction-rtl">{value || 'ثبت نشده'}</span>
                                 </div>
                             </div>

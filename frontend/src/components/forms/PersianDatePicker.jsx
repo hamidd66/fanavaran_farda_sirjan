@@ -7,11 +7,12 @@ import gregorian from "react-date-object/calendars/gregorian";
 import gregorian_en from "react-date-object/locales/gregorian_en";
 import DateObject from "react-date-object";
 
-import { weekDays } from 'constants/datePicker';
 import "./persianDatePicker.css"
 
 function PersianDatePicker({ changeHandler, value, fieldName, placeholder }) {
     const PickerDate = DatePicker.default;
+
+    const weekDays = ["ش", "ی", "د", "س", "چ", "پ", "ج"];
 
     return (
         <PickerDate

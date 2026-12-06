@@ -1,18 +1,17 @@
-import { useState } from "react";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useState } from 'react';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { FiUsers, FiUser, FiUserCheck, FiBookOpen, FiTrash2, FiCalendar, FiPhone, FiMail, FiMapPin, FiCreditCard, FiLogIn, FiPower, FiImage, FiClipboard, FiBook, FiBookmark, FiShare2, FiActivity, FiHeart, FiTool, FiShield, FiBriefcase } from "react-icons/fi";
 
 import { educationLevelOptions, employmentStatusOptions, employmentTypeOptions, genderOptions, referralSourceOptions } from "constants/enums";
-import { createTeacherByStaff, deleteUser, editUser, getTeachersByStaff } from "services/user";
+import { createAdminByOwner, deleteUser, editUser, getAdminsByOwner } from 'services/user';
 import { formatNumber } from "utils/number";
 import { formatGregorianToJalaliDate } from "utils/date";
-import useDebounce from "hooks/useDebounce";
-import Table from "components/common/panel/Table";
-import HeadingSection from "components/common/panel/HeadingSection";
-import StatsOverview from "components/common/panel/StatsOverview";
-import TableFilters from "components/common/panel/TableFilters";
+import useDebounce from 'hooks/useDebounce';
+import HeadingSection from 'components/common/panel/HeadingSection';
+import StatsOverview from 'components/common/panel/StatsOverview';
+import TableFilters from 'components/common/panel/TableFilters';
+import Table from 'components/common/panel/Table';
 import '../styles/panel.css';
-
 
 const detailsInformation = [
     { name: "created_at", type: "date", label: "تاریخ ثبت نام", Icon: FiCalendar, color: "#4f46e5" },
@@ -45,7 +44,7 @@ const detailsInformation = [
     { name: "roles", type: "list", displayKey: "title", label: "نقش ها", Icon: FiShield, color: "#dc2626" },
 ];
 
-const editTeacherFields = [
+const editAdminsFields = [
     { name: "avatar", path: "files.0.url", type: "file", label: "", placeholder: "", moreClasses: "" },
     { name: "username", path: "username", type: "text", label: "نام کاربری", placeholder: "name1234", moreClasses: "direction-ltr" },
     { name: "national_code", path: "national_code", type: "text", label: "کد ملی", placeholder: "3060000000", moreClasses: "direction-ltr letter-spacing-3" },
@@ -69,7 +68,7 @@ const editTeacherFields = [
     { name: "hire_date", path: "person.staff_profile.hire_date", type: "date", label: "تاریخ شروع به همکاری", placeholder: "انتخاب تاریخ شروع همکاری", moreClasses: "" },
 ];
 
-const createTeacherFields = [
+const createAdminFields = [
     { name: "avatar", type: "file", label: "", placeholder: "", moreClasses: "" },
     { name: "username", type: "text", label: "نام کاربری", placeholder: "name1234", moreClasses: "direction-ltr" },
     { name: "national_code", type: "text", label: "کد ملی", placeholder: "3060000000", moreClasses: "direction-ltr letter-spacing-3" },
@@ -101,7 +100,7 @@ const statsOverviewItems = [
     { title: "دوره‌های در حال برگزاری", value: "4", unit: "دوره", Icon: FiBookOpen, color: "#8b5cf6" },
 ];
 
-const teachersTableColumns = [
+const adminsTableColumns = [
     { key: 'files.0.url', title: "عکس", type: 'image', order: 1, priority: 3, fallback: row => row.person?.first_name?.[0] || '؟', alt: row => row.person?.first_name?.[0] || '—' },
     { key: 'name', title: "نام", type: "text", order: 2, priority: 1, render: (_, row) => `${row.person?.first_name ?? ''} ${row.person?.last_name ?? ''}`.trim() || '—' },
     { key: "national_code", title: "کد ملی", type: "number", order: 3, priority: 2, format: value => formatNumber(value, { locale: "fa-IR" }) },
@@ -119,40 +118,40 @@ const tableFilters = [
 
 const initialFilterForm = { search: '', sort: 'newest', is_active: true, is_deleted: false, page: 1 };
 
-function StaffTeachers() {
+function AdminsManagementPage() {
     const [filterForm, setFilterForm] = useState(initialFilterForm);
     const debouncedSearch = useDebounce(filterForm.search, 400);
     const queryClient = useQueryClient();
 
-    const { data: teachersData } = useQuery({
-        queryKey: ['getTeachersByStaff', {
+    const { data: adminsData } = useQuery({
+        queryKey: ['getAdminsByOwner', {
             ...filterForm,
             search: debouncedSearch
         }],
-        queryFn: getTeachersByStaff
+        queryFn: getAdminsByOwner
     });
 
     const { mutate: deleteUserMutate } = useMutation({
         mutationFn: deleteUser,
-        onSuccess: () => queryClient.refetchQueries({ queryKey: ['getTeachersByStaff'] })
+        onSuccess: () => queryClient.refetchQueries({ queryKey: ['getAdminsByOwner'] })
     });
 
     const { mutate: editUserMutate } = useMutation({
         mutationFn: editUser,
-        onSuccess: () => queryClient.refetchQueries({ queryKey: ['getTeachersByStaff'] })
+        onSuccess: () => queryClient.refetchQueries({ queryKey: ['getAdminsByOwner'] })
     });
 
-    const { mutate: createTeacherMutate } = useMutation({
-        mutationFn: createTeacherByStaff,
-        onSuccess: () => queryClient.refetchQueries({ queryKey: ['getTeachersByStaff'] })
+    const { mutate: createAdminMutate } = useMutation({
+        mutationFn: createAdminByOwner,
+        onSuccess: () => queryClient.refetchQueries({ queryKey: ['getAdminsByOwner'] })
     });
 
     return (
         <div className="admin-page-container mt-4 my-5">
 
             <HeadingSection
-                title="مدیریت اساتید"
-                subTitle="مشاهده، ویرایش اطلاعات، سوابق تدریس و وضعیت اساتید"
+                title="مدیریت ادمین ها"
+                subTitle="مشاهده، ویرایش اطلاعات، سوابق تدریس و وضعیت ادمین ها"
                 Icon={FiUsers}
             />
 
@@ -166,25 +165,25 @@ function StaffTeachers() {
             />
 
             <Table
-                data={teachersData?.users}
-                columns={teachersTableColumns}
+                data={adminsData?.users}
+                columns={adminsTableColumns}
                 showActions={!filterForm.is_deleted}
                 actions={['edit', 'delete']}
-                emptyMessage="هیچ مدرسی با مشخصات وارد شده یافت نشد."
+                emptyMessage="هیچ ادمینی با مشخصات وارد شده یافت نشد."
                 primaryField="person.full_name"
 
-                editList={editTeacherFields}
+                editList={editAdminsFields}
                 onEdit={editUserMutate}
 
                 detailsList={detailsInformation}
                 onDelete={deleteUserMutate}
 
-                createList={createTeacherFields}
-                onCreate={createTeacherMutate}
+                createList={createAdminFields}
+                onCreate={createAdminMutate}
             />
 
         </div>
-    );
+    )
 }
 
-export default StaffTeachers
+export default AdminsManagementPage

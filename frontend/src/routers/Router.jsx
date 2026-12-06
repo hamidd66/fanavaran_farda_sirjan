@@ -12,10 +12,10 @@ import UserDetailsPage from "pages/public/UserDetailsPage"
 import AdminDashboard from "pages/panel/admin/AdminDashboard"
 import TeacherDashboard from "pages/panel/teacher/TeacherDashboard"
 import StudentDashboard from "pages/panel/student/StudentDashboard"
-import StaffStudents from "pages/panel/staff/StaffStudents"
-import StaffTeachers from "pages/panel/staff/StaffTeachers"
 import OwnerDashboard from "pages/panel/owner/OwnerDashboard"
-import OwnerAdmins from "pages/panel/owner/OwnerAdmins"
+import StudentsManagementPage from "pages/panel/management/StudentsManagementPage"
+import TeachersManagementPage from "pages/panel/management/TeachersManagementPage"
+import AdminsManagementPage from "pages/panel/management/AdminsManagementPage"
 import ProfilePage from "pages/panel/shared/ProfilePage"
 
 
@@ -36,18 +36,18 @@ function Router() {
                 <Route path="owner" element={<RoleGuard role="owner" />}>
                     <Route index element={<Navigate to="dashboard" replace />} />
                     <Route path="profile" element={<ProfilePage />} />
-                    <Route path="students" element={<StaffStudents />} />
-                    <Route path="teachers" element={<StaffTeachers />} />
+                    <Route path="students" element={<StudentsManagementPage />} />
+                    <Route path="teachers" element={<TeachersManagementPage />} />
 
                     <Route path="dashboard" element={<OwnerDashboard />} />
-                    <Route path="admins" element={<OwnerAdmins />} />
+                    <Route path="admins" element={<AdminsManagementPage />} />
                 </Route>
 
                 <Route path="admin" element={<RoleGuard role="admin" />}>
                     <Route index element={<Navigate to="dashboard" replace />} />
                     <Route path="profile" element={<ProfilePage />} />
-                    <Route path="students" element={<StaffStudents />} />
-                    <Route path="teachers" element={<StaffTeachers />} />
+                    <Route path="students" element={<StudentsManagementPage />} />
+                    <Route path="teachers" element={<TeachersManagementPage />} />
 
                     <Route path="dashboard" element={<AdminDashboard />} />
                 </Route>
