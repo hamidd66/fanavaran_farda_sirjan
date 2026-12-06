@@ -10,7 +10,7 @@ function DetailsModal({ isOpen, onClose, primaryInfo, list, data }) {
     return (
         <div className="admin-modal-overlay" onClick={onClose}>
             <div className="admin-modal-box user-details-modal" style={{ maxWidth: '750px' }} onClick={(e) => e.stopPropagation()}>
-                <div className="modal-header-hero">
+                <div className="modal-header-hero d-flex gap-2 align-items-center">
                     <button className="modal-close-btn" onClick={onClose} title="بستن">
                         <FiX fontSize="20px" />
                     </button>

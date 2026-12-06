@@ -655,11 +655,14 @@ def get_current_user_profile(
         
         if not db_user:
             raise AppException(code=ResponseCode.USER_NOT_FOUND, message="User not found")
+
+        user_data = UserOut.model_validate(db_user).model_dump()
+        user_data["person"].pop("admin_note", None)
         
         return success_response(
             code=ResponseCode.RETRIEVED,
             message="Profile retrieved successfully",
-            data=UserOut.model_validate(db_user).model_dump(),
+            data=user_data,
         )
 
     except AppException:
@@ -682,11 +685,13 @@ def get_users(
     sort: Optional[UserSort] = Query(None),
 ):
     try:
+        current_user_id = UUID(auth["payload"]["sub"])
+
         query = db.query(User).options(
             joinedload(User.person).joinedload(Person.student_profile),
             joinedload(User.person).joinedload(Person.staff_profile),
             joinedload(User.user_roles).joinedload(UserRole.role),
-        )
+        ).filter(User.id != current_user_id)
 
         if roles:
             query = query.join(User.user_roles).join(UserRole.role).filter(Role.name.in_(roles))

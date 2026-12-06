@@ -69,14 +69,14 @@ function PanelSidebar({ user, refetch, sidebarOpen, setSidebarOpen }) {
                 </button>
             </div>
 
-            <div className="admin-user-card">
+            <Link to={`/panel/${panelName}/profile`} className="admin-user-card">
                 <img src={user.files[0]?.url} alt={user.person.first_name} className="admin-user-avatar" />
                 <div>
                     <strong>{user.person.first_name + " " + user.person.last_name}</strong>
                 </div>
 
                 <BsFillPatchCheckFill />
-            </div>
+            </Link>
 
             {user.roles.length > 1 && (
                 <nav className="admin-nav pb-0 nav-role">

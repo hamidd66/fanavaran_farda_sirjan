@@ -74,7 +74,7 @@ function EditModal({ isOpen, onClose, onConfirm, primaryInfo, list, data }) {
                             </div>
                         )}
                         <div className="user-hero-texts">
-                            <h3 className="user-hero-name">ویرایش اطلاعات هنرجو</h3>
+                            <h3 className="user-hero-name">ویرایش اطلاعات</h3>
                             <p style={{ color: '#94a3b8', fontSize: '0.82rem', margin: 0 }}>
                                 {primaryInfo}
                             </p>
