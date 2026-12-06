@@ -17,6 +17,7 @@ import StudentsManagementPage from "pages/panel/management/StudentsManagementPag
 import TeachersManagementPage from "pages/panel/management/TeachersManagementPage"
 import AdminsManagementPage from "pages/panel/management/AdminsManagementPage"
 import ProfilePage from "pages/panel/shared/ProfilePage"
+import CourseCategoriesPage from "pages/panel/coursees/CourseCategoriesPage"
 
 
 function Router() {
@@ -35,35 +36,37 @@ function Router() {
 
                 <Route path="owner" element={<RoleGuard role="owner" />}>
                     <Route index element={<Navigate to="dashboard" replace />} />
+                    <Route path="dashboard" element={<OwnerDashboard />} />
                     <Route path="profile" element={<ProfilePage />} />
+
+                    <Route path="admins" element={<AdminsManagementPage />} />
                     <Route path="students" element={<StudentsManagementPage />} />
                     <Route path="teachers" element={<TeachersManagementPage />} />
 
-                    <Route path="dashboard" element={<OwnerDashboard />} />
-                    <Route path="admins" element={<AdminsManagementPage />} />
+                    <Route path="course-categories" element={<CourseCategoriesPage />} />
                 </Route>
 
                 <Route path="admin" element={<RoleGuard role="admin" />}>
                     <Route index element={<Navigate to="dashboard" replace />} />
+                    <Route path="dashboard" element={<AdminDashboard />} />
                     <Route path="profile" element={<ProfilePage />} />
+                    
                     <Route path="students" element={<StudentsManagementPage />} />
                     <Route path="teachers" element={<TeachersManagementPage />} />
 
-                    <Route path="dashboard" element={<AdminDashboard />} />
+                    <Route path="course-categories" element={<CourseCategoriesPage />} />
                 </Route>
 
                 <Route path="teacher" element={<RoleGuard role="teacher" />}>
                     <Route index element={<Navigate to="dashboard" replace />} />
-                    <Route path="profile" element={<ProfilePage />} />
-
                     <Route path="dashboard" element={<TeacherDashboard />} />
+                    <Route path="profile" element={<ProfilePage />} />
                 </Route>
 
                 <Route path="student" element={<RoleGuard role="student" />}>
                     <Route index element={<Navigate to="dashboard" replace />} />
-                    <Route path="profile" element={<ProfilePage />} />
-                    
                     <Route path="dashboard" element={<StudentDashboard />} />
+                    <Route path="profile" element={<ProfilePage />} />
                 </Route>
 
             </Route>

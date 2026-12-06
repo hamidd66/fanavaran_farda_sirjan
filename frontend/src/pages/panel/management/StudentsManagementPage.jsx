@@ -4,7 +4,7 @@ import { FiUsers, FiUser, FiUserCheck, FiBookOpen, FiTrash2, FiCalendar, FiPhone
 
 import { formatGregorianToJalaliDate } from 'utils/date';
 import { formatNumber } from 'utils/number';
-import { createStudentByStaff, deleteUser, getStudentsByStaff, editUser } from 'services/user';
+import { deleteUser, getStudents, editUser, createStudent } from 'services/user';
 import { educationLevelOptions, genderOptions, referralSourceOptions } from 'constants/enums';
 import useDebounce from 'hooks/useDebounce';
 import HeadingSection from 'components/common/panel/HeadingSection';
@@ -113,30 +113,30 @@ function StudentManagementPage() {
     const queryClient = useQueryClient();
 
     const { data: studentsData } = useQuery({
-        queryKey: ['getStudentsByStaff', {
+        queryKey: ['getStudents', {
             ...filterForm,
             search: debouncedSearch
         }],
-        queryFn: getStudentsByStaff
+        queryFn: getStudents
     });
 
     const { mutate: deleteUserMutate } = useMutation({
         mutationFn: deleteUser,
-        onSuccess: () => queryClient.refetchQueries({ queryKey: ['getStudentsByStaff'] })
+        onSuccess: () => queryClient.refetchQueries({ queryKey: ['getStudents'] })
     });
 
     const { mutate: editUserMutate } = useMutation({
         mutationFn: editUser,
-        onSuccess: () => queryClient.refetchQueries({ queryKey: ['getStudentsByStaff'] })
+        onSuccess: () => queryClient.refetchQueries({ queryKey: ['getStudents'] })
     });
 
     const { mutate: createStudentMutate } = useMutation({
-        mutationFn: createStudentByStaff,
-        onSuccess: () => queryClient.refetchQueries({ queryKey: ['getStudentsByStaff'] })
+        mutationFn: createStudent,
+        onSuccess: () => queryClient.refetchQueries({ queryKey: ['getStudents'] })
     });
 
     return (
-        <div className="admin-page-container mt-4 my-5">
+        <div className="admin-page-container mt-4 mb-5">
 
             <HeadingSection
                 title="مدیریت هنرجویان"

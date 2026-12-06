@@ -41,8 +41,8 @@ function CreateModal({ isOpen, onClose, onConfirm, list }) {
                             <FiUserPlus size={20} />
                         </div>
                         <div>
-                            <h3 className="admin-modal-title">افزودن هنرجوی جدید</h3>
-                            <p className="admin-modal-subtitle">اطلاعات هویتی و تماسی هنرجو را وارد کنید</p>
+                            <h3 className="admin-modal-title">افزودن داده جدید</h3>
+                            <p className="admin-modal-subtitle">اطلاعات لازمه رو وارد کنید</p>
                         </div>
                     </div>
                     <button

@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { FiUsers, FiUser, FiUserCheck, FiBookOpen, FiTrash2, FiCalendar, FiPhone, FiMail, FiMapPin, FiCreditCard, FiLogIn, FiPower, FiImage, FiClipboard, FiBook, FiBookmark, FiShare2, FiActivity, FiHeart, FiTool, FiShield, FiBriefcase } from "react-icons/fi";
 
 import { educationLevelOptions, employmentStatusOptions, employmentTypeOptions, genderOptions, referralSourceOptions } from "constants/enums";
-import { createTeacherByStaff, deleteUser, editUser, getTeachersByStaff } from "services/user";
+import { createTeacher, deleteUser, editUser, getTeachers } from "services/user";
 import { formatNumber } from "utils/number";
 import { formatGregorianToJalaliDate } from "utils/date";
 import useDebounce from "hooks/useDebounce";
@@ -125,30 +125,30 @@ function TeachersManagementPage() {
     const queryClient = useQueryClient();
 
     const { data: teachersData } = useQuery({
-        queryKey: ['getTeachersByStaff', {
+        queryKey: ['getTeachers', {
             ...filterForm,
             search: debouncedSearch
         }],
-        queryFn: getTeachersByStaff
+        queryFn: getTeachers
     });
 
     const { mutate: deleteUserMutate } = useMutation({
         mutationFn: deleteUser,
-        onSuccess: () => queryClient.refetchQueries({ queryKey: ['getTeachersByStaff'] })
+        onSuccess: () => queryClient.refetchQueries({ queryKey: ['getTeachers'] })
     });
 
     const { mutate: editUserMutate } = useMutation({
         mutationFn: editUser,
-        onSuccess: () => queryClient.refetchQueries({ queryKey: ['getTeachersByStaff'] })
+        onSuccess: () => queryClient.refetchQueries({ queryKey: ['getTeachers'] })
     });
 
     const { mutate: createTeacherMutate } = useMutation({
-        mutationFn: createTeacherByStaff,
-        onSuccess: () => queryClient.refetchQueries({ queryKey: ['getTeachersByStaff'] })
+        mutationFn: createTeacher,
+        onSuccess: () => queryClient.refetchQueries({ queryKey: ['getTeachers'] })
     });
 
     return (
-        <div className="admin-page-container mt-4 my-5">
+        <div className="admin-page-container mt-4 mb-5">
 
             <HeadingSection
                 title="مدیریت اساتید"

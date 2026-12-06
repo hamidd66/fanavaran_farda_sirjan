@@ -56,6 +56,8 @@ class CourseCategoryOrderItem(BaseModel):
 class CourseCategoryOrderItemUpdate(BaseModel):
     items: List[CourseCategoryOrderItem] = Field(..., min_length=1)
 
+class ToggleDeleteStatus(BaseModel):
+    is_deleted: bool
 
 class CourseCategoryOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)

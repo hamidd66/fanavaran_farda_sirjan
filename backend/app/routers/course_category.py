@@ -3,6 +3,7 @@ from fastapi import APIRouter, Depends, Query, UploadFile, File, Form
 from sqlalchemy.orm import Session, selectinload
 from sqlalchemy.exc import IntegrityError
 from pydantic import ValidationError
+from datetime import datetime, timezone
 from sqlalchemy import or_, func, update, case
 from typing import Optional
 import math
@@ -22,7 +23,7 @@ from app.models.course import Course
 from app.enums.file import EntityType, FilePurpose
 from app.enums.course import CategorySort
 from app.schemas.file_attachment import FileAttachmentCreate
-from app.schemas.course_category import CourseCategoryCreate, CourseCategoryUpdate, CourseCategoryOut, CourseCategoryOrderItemUpdate, BatchCategoriesStatus
+from app.schemas.course_category import CourseCategoryCreate, CourseCategoryUpdate, CourseCategoryOut, CourseCategoryOrderItemUpdate, BatchCategoriesStatus, ToggleDeleteStatus
 
 logger = logging.getLogger(__name__)
 
@@ -406,7 +407,7 @@ def batch_update_categories_status(
         raise AppException(code=ResponseCode.INTERNAL_SERVER_ERROR, message="Failed to batch update course categories status") from e
 
 
-@router.patch("/{category_id}")
+@router.put("/{category_id}")
 async def update_course_category(
     category_id: UUID,
     data: str = Form(...),
@@ -550,6 +551,56 @@ def delete_course_category(
 
         if is_image and deleted_paths:
             delete_files(deleted_paths)
+
+        return success_response(
+            code=ResponseCode.DELETED,
+            message="Course category successfully deleted",
+            data={"id": category_id},
+        )
+
+    except AppException:
+        db.rollback()
+        raise
+    except IntegrityError as e:
+        db.rollback()
+        raise AppException(code=ResponseCode.RESOURCE_CONFLICT, message="Cannot delete course category because it is referenced by other records") from e
+    except Exception as e:
+        db.rollback()
+        logger.exception("Failed to delete course category")
+        raise AppException(code=ResponseCode.INTERNAL_SERVER_ERROR, message="Failed to delete course category") from e
+
+
+@router.patch("/{category_id}/delete")
+def toggle_course_category_soft_delete(
+    category_id: UUID,
+    data: ToggleDeleteStatus,
+    auth: dict = Depends(require_roles("admin")),
+    db: Session = Depends(get_db)
+):
+    try:
+        db_category = (
+            db.query(CourseCategory)
+            .options(selectinload(CourseCategory.file_attachments))
+            .filter(CourseCategory.id == category_id)
+            .first()
+        )
+        if not db_category:
+            raise AppException(code=ResponseCode.RESOURCE_NOT_FOUND, message="Course category not found")
+
+        if (db_category.deleted_at is not None) == data.is_deleted:
+            raise AppException(code=ResponseCode.RESOURCE_CONFLICT, message=f"User is already {'deleted' if data.is_deleted else 'restored'}")
+
+        db_category.deleted_at = datetime.now(timezone.utc) if data.is_deleted else None        
+        db.flush()
+
+        reorder_items(
+            db=db,
+            model=CourseCategory,
+            order_field="display_order",
+            soft_delete_field="deleted_at"
+        )
+
+        db.commit()
 
         return success_response(
             code=ResponseCode.DELETED,

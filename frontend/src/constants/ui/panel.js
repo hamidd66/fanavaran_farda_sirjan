@@ -1,4 +1,5 @@
 import { BsAwardFill, BsBarChartFill, BsCalendarWeekFill, BsCardText, BsClipboardCheckFill, BsFillMortarboardFill, BsFillPeopleFill, BsFillPersonCheckFill, BsGraphUpArrow, BsJournalCode, BsMortarboard, BsPersonGear, BsPersonWorkspace, BsWallet2, BsWindowStack } from "react-icons/bs"
+import { MdCategory, MdDateRange, MdEventNote, MdLibraryBooks, MdOutlineVideoLibrary, MdSchool } from "react-icons/md";
 
 
 const ownerMembers = [
@@ -12,10 +13,17 @@ const adminMembers = [
     { label: "اساتید", icon: BsPersonWorkspace, path: "teachers" },
 ];
 
-const coursesClassesSubItems = [
-    { label: "دوره‌ها", icon: BsJournalCode, path: "courses" },
-    { label: "کلاس‌ها و تقویم", icon: BsCalendarWeekFill, path: "classes" },
-    { label: "ثبت‌نام‌ها", icon: BsClipboardCheckFill, path: "enrollments" },
+const staffCourses = [
+    { label: "دسته بندی دوره ها", icon: MdCategory, path: "course-categories" },
+    { label: "دوره ها", icon: MdLibraryBooks, path: "courses" },
+    { label: "ترم ها", icon: MdDateRange, path: "terms" },
+    { label: "جلسات ترم ها", icon: MdEventNote, path: "term-sessions" },
+    { label: "محتوای جلسات", icon: MdOutlineVideoLibrary, path: "session-contents" },
+];
+
+const teacherCourses = [
+    { label: "جلسات ترم ها", icon: MdEventNote, path: "term-sessions" },
+    { label: "محتوای جلسات", icon: MdOutlineVideoLibrary, path: "session-contents" },
 ];
 
 const eduAcademicSubItems = [
@@ -36,23 +44,25 @@ export const accessibleItems = [
     {
         role: "owner", groups: [
             { title: "کاربران و اعضا", icon: BsFillPeopleFill, name: "userSubItems", items: ownerMembers },
-            { title: "سایر آیتم‌ها", icon: BsCardText, name: "otherNavItems", items: otherNavItems }
+            { title: "دوره ها و ترم ها", icon: MdSchool, name: "courses", items: staffCourses },
+            { title: "سایر آیتم‌ها", icon: BsCardText, name: "otherNavItems", items: otherNavItems },
         ]
     },
     {
         role: "admin", groups: [
             { title: "کاربران و اعضا", icon: BsFillPeopleFill, name: "userSubItems", items: adminMembers },
-            { title: "سایر آیتم‌ها", icon: BsCardText, name: "otherNavItems", items: otherNavItems }
+            { title: "دوره ها و ترم ها", icon: MdSchool, name: "courses", items: staffCourses },
+            { title: "سایر آیتم‌ها", icon: BsCardText, name: "otherNavItems", items: otherNavItems },
         ]
     },
     {
         role: "teacher", groups: [
-            { title: "دوره‌ها و کلاس‌ها", icon: BsJournalCode, name: "coursesClassesSubItems", items: coursesClassesSubItems }
+            { title: "محتوای کلاس ها", icon: MdSchool, name: "courses", items: teacherCourses },
         ]
     },
     {
         role: "student", groups: [
-            { title: "مدیریت آموزشی", icon: BsMortarboard, name: "eduAcademicSubItems", items: eduAcademicSubItems }
+            { title: "مدیریت آموزشی", icon: BsMortarboard, name: "eduAcademicSubItems", items: eduAcademicSubItems },
         ]
     },
 ];

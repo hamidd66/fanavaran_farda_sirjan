@@ -130,7 +130,7 @@ function ProfilePage() {
     }
 
     return (
-        <div className="admin-page-container mt-4 my-5">
+        <div className="admin-page-container mt-4 mb-5">
             <HeadingSection
                 title="پروفایل"
                 subTitle="مشاهده و ویرایش اطلاعات کاربری"

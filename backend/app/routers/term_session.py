@@ -32,7 +32,7 @@ router = APIRouter(prefix="/terms-sessions", tags=["Term Sessions"])
 async def create_term_session(
     term_id: UUID,
     data: TermSessionCreate,
-    auth: dict = Depends(require_roles("admin")),
+    auth: dict = Depends(require_roles("admin", "teacher")),
     db: Session = Depends(get_db)
 ):
     try:
@@ -235,7 +235,7 @@ def get_term_session_by_id(
 def update_term_session(
     session_id: UUID,
     data: TermSessionUpdate,
-    auth: dict = Depends(require_roles("admin")),
+    auth: dict = Depends(require_roles("admin", "teacher")),
     db: Session = Depends(get_db)
 ):
     try:
@@ -288,7 +288,7 @@ def update_term_session(
 def reorder_term_sessions(
     term_id: UUID,
     data: TermSessionOrderItemUpdate,
-    auth: dict = Depends(require_roles("admin")),
+    auth: dict = Depends(require_roles("admin", "teacher")),
     db: Session = Depends(get_db),
 ):
     try:
@@ -378,7 +378,7 @@ def reorder_term_sessions(
 def toggle_term_session_active_status(
     session_id: UUID,
     data: ToggleTermSessionActiveStatus,
-    auth: dict = Depends(require_roles("admin")),
+    auth: dict = Depends(require_roles("admin", "teacher")),
     db: Session = Depends(get_db),
 ):
     try:
@@ -414,7 +414,7 @@ def toggle_term_session_active_status(
 def toggle_soft_delete_term_session(
     session_id: UUID,
     data: ToggleTermSessionDeleteStatus,
-    auth: dict = Depends(require_roles("admin")),
+    auth: dict = Depends(require_roles("admin", "teacher")),
     db: Session = Depends(get_db),
 ):
     try:

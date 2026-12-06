@@ -37,7 +37,7 @@ async def create_session_content(
     session_id: UUID,
     data: str = Form(..., description='{ "content_type": "text", "title": "Content Title", "description": "...", "body": "...", "is_free_preview": false, "is_active": true }'),
     files: Optional[List[UploadFile]] = File(None),
-    auth: dict = Depends(require_roles("admin")),
+    auth: dict = Depends(require_roles("admin", "teacher")),
     db: Session = Depends(get_db)
 ):
     try:
@@ -264,7 +264,7 @@ async def update_session_content(
     content_id: UUID,
     data: str = Form(...),
     files: Optional[List[UploadFile]] = File(None),
-    auth: dict = Depends(require_roles("admin")),
+    auth: dict = Depends(require_roles("admin", "teacher")),
     db: Session = Depends(get_db)
 ):
     try:
@@ -365,7 +365,7 @@ async def update_session_content(
 def reorder_session_contents(
     session_id: UUID,
     data: SessionContentOrderItemUpdate,
-    auth: dict = Depends(require_roles("admin")),
+    auth: dict = Depends(require_roles("admin", "teacher")),
     db: Session = Depends(get_db),
 ):
     try:
@@ -454,7 +454,7 @@ def reorder_session_contents(
 def toggle_session_content_active_status(
     content_id: UUID,
     data: ToggleSessionContentActiveStatus,
-    auth: dict = Depends(require_roles("admin")),
+    auth: dict = Depends(require_roles("admin", "teacher")),
     db: Session = Depends(get_db),
 ):
     try:
@@ -490,7 +490,7 @@ def toggle_session_content_active_status(
 def toggle_soft_delete_session_content(
     content_id: UUID,
     data: ToggleSessionContentDeleteStatus,
-    auth: dict = Depends(require_roles("admin")),
+    auth: dict = Depends(require_roles("admin", "teacher")),
     db: Session = Depends(get_db),
 ):
     try:

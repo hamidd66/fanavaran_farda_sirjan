@@ -26,7 +26,7 @@ function EditModal({ isOpen, onClose, onConfirm, primaryInfo, list, data }) {
                     if (field.type === "file")
                         newData[key] = null;
                     else
-                        newData[key] = getValue(data, field.path) || '';
+                        newData[key] = getValue(data, field.path) ?? '';
                 });
 
                 return newData;
@@ -37,13 +37,17 @@ function EditModal({ isOpen, onClose, onConfirm, primaryInfo, list, data }) {
     const formHandler = e => {
         e.preventDefault();
 
-        const { avatar, ...studentData } = editForm;
-
+        const objectData = { ...editForm };
         const formData = new FormData();
-        formData.append("data", JSON.stringify(studentData));
-
-        if (avatar)
-            formData.append("avatar", avatar);
+        
+        list.filter(field => field.type === "file").forEach(field => {
+            const file = objectData[field.name];
+            delete objectData[field.name];
+            
+            if (file) formData.append(field.name, file);
+        });
+        
+        formData.append("data", JSON.stringify(objectData));
 
         onConfirm({ id: data?.id, data: formData });
         onClose();

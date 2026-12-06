@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { FiUsers, FiUser, FiUserCheck, FiBookOpen, FiTrash2, FiCalendar, FiPhone, FiMail, FiMapPin, FiCreditCard, FiLogIn, FiPower, FiImage, FiClipboard, FiBook, FiBookmark, FiShare2, FiActivity, FiHeart, FiTool, FiShield, FiBriefcase } from "react-icons/fi";
 
 import { educationLevelOptions, employmentStatusOptions, employmentTypeOptions, genderOptions, referralSourceOptions } from "constants/enums";
-import { createAdminByOwner, deleteUser, editUser, getAdminsByOwner } from 'services/user';
+import { createAdmin, deleteUser, editUser, getAdmins } from 'services/user';
 import { formatNumber } from "utils/number";
 import { formatGregorianToJalaliDate } from "utils/date";
 import useDebounce from 'hooks/useDebounce';
@@ -124,30 +124,30 @@ function AdminsManagementPage() {
     const queryClient = useQueryClient();
 
     const { data: adminsData } = useQuery({
-        queryKey: ['getAdminsByOwner', {
+        queryKey: ['getAdmins', {
             ...filterForm,
             search: debouncedSearch
         }],
-        queryFn: getAdminsByOwner
+        queryFn: getAdmins
     });
 
     const { mutate: deleteUserMutate } = useMutation({
         mutationFn: deleteUser,
-        onSuccess: () => queryClient.refetchQueries({ queryKey: ['getAdminsByOwner'] })
+        onSuccess: () => queryClient.refetchQueries({ queryKey: ['getAdmins'] })
     });
 
     const { mutate: editUserMutate } = useMutation({
         mutationFn: editUser,
-        onSuccess: () => queryClient.refetchQueries({ queryKey: ['getAdminsByOwner'] })
+        onSuccess: () => queryClient.refetchQueries({ queryKey: ['getAdmins'] })
     });
 
     const { mutate: createAdminMutate } = useMutation({
-        mutationFn: createAdminByOwner,
-        onSuccess: () => queryClient.refetchQueries({ queryKey: ['getAdminsByOwner'] })
+        mutationFn: createAdmin,
+        onSuccess: () => queryClient.refetchQueries({ queryKey: ['getAdmins'] })
     });
 
     return (
-        <div className="admin-page-container mt-4 my-5">
+        <div className="admin-page-container mt-4 mb-5">
 
             <HeadingSection
                 title="مدیریت ادمین ها"
