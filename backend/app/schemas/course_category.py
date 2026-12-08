@@ -75,3 +75,8 @@ class CourseCategoryOut(BaseModel):
 
     courses_count: Optional[int] = 0
     files: list[FileAttachmentSummary] = Field(default_factory=list, validation_alias="file_attachments")
+
+class CourseCategorySummary(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: UUID
+    name: str

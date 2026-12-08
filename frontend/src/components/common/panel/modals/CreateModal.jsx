@@ -18,13 +18,21 @@ function CreateModal({ onClose, onConfirm, list }) {
     const formHandler = e => {
         e.preventDefault();
 
-        const { avatar, ...studentData } = createForm;
-
+        const objectData = { ...createForm };
         const formData = new FormData();
-        formData.append("data", JSON.stringify(studentData));
 
-        if (avatar)
-            formData.append("avatar", avatar);
+        list.filter(field => field.type === "file").forEach(field => {
+            const files = objectData[field.name];
+            delete objectData[field.name];
+
+            if (Array.isArray(files)) {
+                files.forEach(file => formData.append(field.name, file));
+            } else if (files instanceof File) {
+                formData.append(field.name, files);
+            }
+        });
+
+        formData.append("data", JSON.stringify(objectData));
 
         onConfirm(formData);
         onClose();
@@ -58,7 +66,7 @@ function CreateModal({ onClose, onConfirm, list }) {
 
                     <div className='d-flex flex-wrap gap-3'>
                         {list?.map(item => (
-                            <div key={item.name} className='flex-grow-1' style={{minWidth: "200px"}}>
+                            <div key={item.name} className='flex-grow-1' style={{ minWidth: "200px" }}>
                                 <FormInput
                                     label={item.label}
                                     type={item.type}
@@ -68,6 +76,7 @@ function CreateModal({ onClose, onConfirm, list }) {
                                     moreClasses={item.moreClasses}
                                     placeholder={item.placeholder}
                                     list={item.list}
+                                    isMultipleImage={item.isMultipleImage}
                                 />
                             </div>
                         ))}
@@ -87,7 +96,7 @@ function CreateModal({ onClose, onConfirm, list }) {
                             className="admin-btn-submit-modern"
                         >
                             <FiCheck size={18} />
-                            <span>ثبت و ذخیره هنرجو</span>
+                            <span>ثبت و ذخیره</span>
                         </button>
                     </div>
                 </form>

@@ -27,10 +27,14 @@ function EditModal({ onClose, onConfirm, primaryInfo, list, data }) {
         const formData = new FormData();
 
         list.filter(field => field.type === "file").forEach(field => {
-            const file = objectData[field.name];
+            const files = objectData[field.name];
             delete objectData[field.name];
 
-            if (file) formData.append(field.name, file);
+            if (Array.isArray(files)) {
+                files.forEach(file => formData.append(field.name, file));
+            } else if (files instanceof File) {
+                formData.append(field.name, files);
+            }
         });
 
         formData.append("data", JSON.stringify(objectData));
@@ -86,6 +90,7 @@ function EditModal({ onClose, onConfirm, primaryInfo, list, data }) {
                                         moreClasses={item.moreClasses}
                                         placeholder={item.placeholder}
                                         list={item.list}
+                                        isMultipleImage={item.isMultipleImage}
                                     />
                                 </div>
                             ))}

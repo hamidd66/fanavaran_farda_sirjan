@@ -4,9 +4,9 @@ import ImagePicker from "./ImagePicker"
 import PersianDatePicker from "./PersianDatePicker"
 import "./formInput.css"
 
-function FormInput({ label, name, type = "text", value = "", moreClasses = "", placeholder = "", changeHandler, list = [] }) {
+function FormInput({ label, name, type = "text", value = "", moreClasses = "", placeholder = "", changeHandler, list = [], isMultipleImage }) {
     if (type === "file") return (
-        <ImagePicker image={value} name={name} changeHandler={changeHandler} />
+        <ImagePicker image={value} name={name} changeHandler={changeHandler} isMultiple={isMultipleImage} />
     )
     return (
         <div className="form-group">

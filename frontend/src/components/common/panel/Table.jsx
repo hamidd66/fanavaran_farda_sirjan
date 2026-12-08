@@ -232,26 +232,26 @@ function Table({
                 )}
                 {!!detailsData && (
                     <DetailsModal
-                    onClose={() => setDetailsData(null)}
-                    primaryInfo={getValue(detailsData, primaryField)}
-                    list={detailsList}
-                    data={detailsData}
+                        onClose={() => setDetailsData(null)}
+                        primaryInfo={getValue(detailsData, primaryField)}
+                        list={detailsList}
+                        data={detailsData}
                     />
                 )}
                 {!!editData && (
                     <EditModal
-                    onClose={() => setEditData(null)}
-                    primaryInfo={getValue(editData, primaryField)}
-                    list={editList}
-                    data={editData}
-                    onConfirm={onEdit}
+                        onClose={() => setEditData(null)}
+                        primaryInfo={getValue(editData, primaryField)}
+                        list={editList}
+                        data={editData}
+                        onConfirm={onEdit}
                     />
                 )}
                 {createData && (
                     <CreateModal
-                    onClose={() => setCreateData(null)}
-                    list={createList}
-                    onConfirm={onCreate}
+                        onClose={() => setCreateData(false)}
+                        list={createList}
+                        onConfirm={onCreate}
                     />
                 )}
             </Suspense>

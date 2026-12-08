@@ -76,7 +76,7 @@ async def create_session_content(
         db.flush()
         
         if files:
-            attachments_data = FileAttachmentCreate.model_validate_json(data)
+            attachments_data = FileAttachmentCreate.model_validate_json(data).model_dump()
             await add_files(
                 db=db,
                 uploaded_by=user_id,
@@ -319,7 +319,7 @@ async def update_session_content(
             )
 
         if files:
-            attachments_data = FileAttachmentCreate.model_validate_json(data)
+            attachments_data = FileAttachmentCreate.model_validate_json(data).model_dump()
             await add_files(
                 db=db,
                 uploaded_by=user_id,

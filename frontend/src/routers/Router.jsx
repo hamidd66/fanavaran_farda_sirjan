@@ -18,8 +18,8 @@ const StudentsManagementPage = lazy(() => import("pages/panel/management/Student
 const TeachersManagementPage = lazy(() => import("pages/panel/management/TeachersManagementPage"));
 const AdminsManagementPage = lazy(() => import("pages/panel/management/AdminsManagementPage"));
 const ProfilePage = lazy(() => import("pages/panel/shared/ProfilePage"));
-const CourseCategoriesPage = lazy(() => import("pages/panel/coursees/CourseCategoriesPage"));
-
+const CourseCategoriesPage = lazy(() => import("pages/panel/courses/CourseCategoriesPage"));
+const CoursesPage = lazy(() => import("pages/panel/courses/CoursesPage")) 
 
 function Router() {
     return (
@@ -45,6 +45,7 @@ function Router() {
                         <Route path="teachers" element={<TeachersManagementPage />} />
 
                         <Route path="course-categories" element={<CourseCategoriesPage />} />
+                        <Route path="courses" element={<CoursesPage />} />
                     </Route>
 
                     <Route path="admin" element={<RoleGuard role="admin" />}>
@@ -56,6 +57,7 @@ function Router() {
                         <Route path="teachers" element={<TeachersManagementPage />} />
 
                         <Route path="course-categories" element={<CourseCategoriesPage />} />
+                        <Route path="courses" element={<CoursesPage />} />
                     </Route>
 
                     <Route path="teacher" element={<RoleGuard role="teacher" />}>

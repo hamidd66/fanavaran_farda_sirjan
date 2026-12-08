@@ -5,6 +5,7 @@ import { MdCategory } from 'react-icons/md';
 
 import { createCourseCategory, deleteCourseCategory, editCourseCategory, getCourseCategory } from 'services/courseCategory';
 import { formatGregorianToJalaliDate } from 'utils/date';
+import { formatNumber } from 'utils/number';
 import useDebounce from 'hooks/useDebounce';
 import HeadingSection from 'components/common/panel/HeadingSection';
 import StatsOverview from 'components/common/panel/StatsOverview';
@@ -55,9 +56,9 @@ const statsOverviewItems = [
 ];
 
 const tableColumns = [
-    { key: 'files.0.url', title: "عکس", type: 'image', order: 1, priority: 3, fallback: row => row.name?.[0] || '؟', alt: row => row.person?.first_name?.[0] || '—' },
-    { key: 'display_order', title: "ترتیب", type: 'number', order: 2, priority: 3 },
-    { key: 'name', title: "نام", type: "text", order: 3, priority: 2 },
+    { key: 'files.0.url', title: "عکس", type: 'image', order: 1, priority: 3, fallback: row => row.name?.[0] || '؟', alt: row => row.name?.[0] || '—' },
+    { key: 'display_order', title: "ترتیب", type: 'number', order: 2, priority: 3, format: value => formatNumber(value, { locale: "fa-IR", preserveLeadingZeros: true }), },
+    { key: 'name', title: "نام", type: "text", order: 3, priority: 1 },
     { key: "slug", title: "slug", type: "text", order: 4, priority: 2 },
     { key: "is_active", title: "وضعیت نمایش", type: "boolean", order: 5, priority: 1, trueText: 'فعال', falseText: 'غیر فعال' },
     { key: "created_at", title: "تاریخ ایجاد", type: "date", order: 6, priority: 2, format: value => formatGregorianToJalaliDate(value, 'date') },
@@ -83,7 +84,7 @@ function CourseCategoriesPage() {
             search: debouncedSearch
         }],
         queryFn: getCourseCategory,
-        placeholderData: (previousData) => previousData,
+        placeholderData: previousData => previousData,
     });
 
     const { mutate: deleteCategoryMutate } = useMutation({
@@ -96,13 +97,13 @@ function CourseCategoriesPage() {
         onSuccess: () => queryClient.refetchQueries({ queryKey: ['getCourseCategories'] })
     });
 
-    const { mutate: createTeacherMutate } = useMutation({
+    const { mutate: createCategoryMutate } = useMutation({
         mutationFn: createCourseCategory,
         onSuccess: () => queryClient.refetchQueries({ queryKey: ['getCourseCategories'] })
     });
 
     return (
-        <div className="admin-page-container mt-4 mb-5">
+        <div className="admin-page-container mt-4 mb-5 px-0 px-md-3 px-xl-5">
 
             <HeadingSection
                 title="مدیریت دسته بندی دوره ها"
@@ -137,7 +138,7 @@ function CourseCategoriesPage() {
                 onDelete={deleteCategoryMutate}
 
                 createList={createCourseCategoryFields}
-                onCreate={createTeacherMutate}
+                onCreate={createCategoryMutate}
             />
 
         </div>

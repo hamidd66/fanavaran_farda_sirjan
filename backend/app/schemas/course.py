@@ -3,8 +3,8 @@ from pydantic import BaseModel, Field, ConfigDict, model_validator
 from typing import Optional, List
 from datetime import datetime
 
-from app.schemas.file_attachment import FileAttachmentOut
-from app.schemas.course_category import CourseCategoryOut
+from app.schemas.file_attachment import FileAttachmentSummary
+from app.schemas.course_category import CourseCategorySummary
 from app.schemas.user import UserOut
 from app.schemas.base_schema import BaseSchemaCreate
 
@@ -68,7 +68,6 @@ class CourseOut(BaseModel):
     terms_count: int = 0
     questions_count: int = 0
 
-    category: CourseCategoryOut
-    user: Optional[UserOut] = None
-    file_attachments: Optional[List[FileAttachmentOut]] = None
-
+    category: CourseCategorySummary
+    # user: Optional[UserOut] = None
+    files: list[FileAttachmentSummary] = Field(default_factory=list, validation_alias="file_attachments")

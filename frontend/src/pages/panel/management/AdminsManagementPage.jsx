@@ -129,7 +129,7 @@ function AdminsManagementPage() {
             search: debouncedSearch
         }],
         queryFn: getAdmins,
-        placeholderData: (previousData) => previousData,
+        placeholderData: previousData => previousData,
     });
 
     const { mutate: deleteUserMutate } = useMutation({
@@ -148,7 +148,7 @@ function AdminsManagementPage() {
     });
 
     return (
-        <div className="admin-page-container mt-4 mb-5">
+        <div className="admin-page-container mt-4 mb-5 px-0 px-md-3 px-xl-5">
 
             <HeadingSection
                 title="مدیریت ادمین ها"

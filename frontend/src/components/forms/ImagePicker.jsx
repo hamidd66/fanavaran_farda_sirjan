@@ -3,7 +3,26 @@ import { FaRegCircleUser, FaRegTrashCan, FaUpload } from "react-icons/fa6"
 
 import "./imagePicker.css"
 
-function ImagePicker({ image, changeHandler, name }) {
+function ImagePicker({ image, changeHandler, name, isMultiple = false }) {
+
+    const imageHandler = event => {
+        const selectedFiles = Array.from(event.target.files || []);
+
+        if (isMultiple) {
+            const items = selectedFiles.map((file, index) => ({
+                file_index: index,
+                purpose: 'cover',
+                display_order: index + 1,
+                is_primary: index === 0,
+                is_active: true
+            }));
+
+            changeHandler("items", items);
+            changeHandler(event);
+        } else {
+            changeHandler(event);
+        }
+    };
     return (
         <div className="admin-avatar-upload-section mt-2 mb-4">
             <div className="admin-avatar-preview-box">
@@ -19,7 +38,7 @@ function ImagePicker({ image, changeHandler, name }) {
                 <label className="admin-btn-secondary admin-avatar-upload-btn">
                     <FaUpload fontSize="15px" />
                     انتخاب تصویر
-                    <input type="file" accept="image/*" name={name} onChange={changeHandler} style={{ display: 'none' }} />
+                    <input type="file" multiple={isMultiple} accept="image/*" name={name} onChange={imageHandler} style={{ display: 'none' }} />
                 </label>
                 <span className="admin-avatar-hint">فرمت‌های JPG، PNG (حداکثر ۲ مگابایت)</span>
             </div>

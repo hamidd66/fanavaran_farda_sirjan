@@ -62,7 +62,7 @@ async def create_course(
         db.flush()
 
         if images:
-            attachments_data = FileAttachmentCreate.model_validate_json(data)
+            attachments_data = FileAttachmentCreate.model_validate_json(data).model_dump()
 
             await add_files(
                 db=db,
@@ -123,15 +123,15 @@ def get_courses(
         )
 
         if viewer_is_admin:
-            if is_deleted is not None:  
-                if is_deleted:
-                    query = query.filter(Course.deleted_at.is_not(None))
-                else:
-                    query = query.filter(Course.deleted_at.is_(None))
+            # if is_deleted is not None:  
+            if is_deleted:
+                query = query.filter(Course.deleted_at.is_not(None))
+            else:
+                query = query.filter(Course.deleted_at.is_(None))
         else:
             query = query.filter(Course.deleted_at.is_(None))
 
-        if is_active:
+        if is_active is not None:
             query = query.filter(Course.is_active == is_active)
 
         if category_id:
@@ -162,7 +162,7 @@ def get_courses(
         courses_data = []
         for course in courses:
             course_dict = CourseOut.model_validate(course).model_dump()
-            course_dict["terms"] = len(course.terms) if course.terms else 0
+            course_dict["terms_count"] = len(course.terms) if course.terms else 0
             course_dict["questions_count"] = len(course.course_questions) if course.course_questions else 0
             courses_data.append(course_dict)
 
@@ -224,7 +224,7 @@ def get_course_by_id(
         raise AppException(code=ResponseCode.INTERNAL_SERVER_ERROR, message="Failed to fetch course") from e
 
 
-@router.patch("/{course_id}")
+@router.put("/{course_id}")
 async def update_course(
     course_id: UUID,
     data: str = Form(...),
@@ -285,7 +285,7 @@ async def update_course(
             )
 
         if images:
-            attachments_data = FileAttachmentCreate.model_validate_json(data)
+            attachments_data = FileAttachmentCreate.model_validate_json(data).model_dump()
 
             await add_files(
                 db=db,

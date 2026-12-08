@@ -81,7 +81,7 @@ async def create_term(
         db.flush()
 
         if images:
-            attachments_data = FileAttachmentCreate.model_validate_json(data)
+            attachments_data = FileAttachmentCreate.model_validate_json(data).model_dump()
             await add_files(
                 db=db,
                 uploaded_by=user_id,
@@ -357,7 +357,7 @@ async def update_term(
             )
 
         if images:
-            attachments_data = FileAttachmentCreate.model_validate_json(data)
+            attachments_data = FileAttachmentCreate.model_validate_json(data).model_dump()
             await add_files(
                 db=db,
                 uploaded_by=user_id,
