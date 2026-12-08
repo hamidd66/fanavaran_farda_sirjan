@@ -1,13 +1,12 @@
 import { useState } from 'react';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { FiUsers, FiUserCheck, FiBookOpen, FiTrash2, FiCalendar, FiCreditCard, FiPower, FiImage, FiAlignRight, FiClock, FiFileText, FiBook, FiLayers, FiHelpCircle, FiAward } from "react-icons/fi";
 import { MdCategory } from 'react-icons/md';
 
 import { createCourse, deleteCourse, editCourse, getCourses } from 'services/course';
 import { getCourseCategory } from 'services/courseCategory';
 import { formatGregorianToJalaliDate } from 'utils/date';
+import { useLookupListQuery, useTableMutation, useTableQuery } from 'hooks/useAppQuery';
 import { formatNumber } from 'utils/number';
-import useDebounce from 'hooks/useDebounce';
 import HeadingSection from 'components/common/panel/HeadingSection';
 import StatsOverview from 'components/common/panel/StatsOverview';
 import TableFilters from 'components/common/panel/TableFilters';
@@ -51,7 +50,7 @@ const statsOverviewItems = [
 const tableColumns = [
 	{ key: 'files.0.url', title: "عکس", type: 'image', order: 1, priority: 3, fallback: row => row.title?.[0] || '؟', alt: row => row.title?.[0] || '—' },
 	{ key: 'title', title: "نام", type: "text", order: 2, priority: 1 },
-	{ key: "terms_count", title: "تعداد دوره ها", type: 'number', order: 3, priority: 2, format: value => formatNumber(value, { locale: "fa-IR", preserveLeadingZeros: true }) },
+	{ key: "terms_count", title: "تعداد ترم ها", type: 'number', order: 3, priority: 2, format: value => formatNumber(value, { locale: "fa-IR", preserveLeadingZeros: true }) },
 	{ key: "questions_count", title: "تعداد پرسش ها", type: "number", order: 4, priority: 4, format: value => formatNumber(value, { locale: "fa-IR", preserveLeadingZeros: true }) },
 	{ key: "is_active", title: "وضعیت نمایش", type: "boolean", order: 5, priority: 1, trueText: 'فعال', falseText: 'غیر فعال' },
 	{ key: "has_certificate", title: "مدرک پایانی", type: "boolean", order: 5, priority: 3, trueText: 'دارد', falseText: 'ندارد' },
@@ -62,26 +61,12 @@ const initialFilterForm = { search: '', sort: 'newest', is_active: true, page: 1
 
 function CoursesPage() {
 	const [filterForm, setFilterForm] = useState(initialFilterForm);
-	const debouncedSearch = useDebounce(filterForm.search, 400);
-	const queryClient = useQueryClient();
 
-	const { data: coursesData, isLoading, isFetching } = useQuery({
-		queryKey: ['getCourses', {
-			...filterForm,
-			search: debouncedSearch
-		}],
-		queryFn: getCourses,
-		placeholderData: previousData => previousData,
-	});
-
-	const { data: courseCategoriesData } = useQuery({
-		queryKey: ['getCourseCategories'],
-		queryFn: getCourseCategory,
-		select: data => data.data.categories.map(item => ({
-			value: item.id,
-			label: item.name
-		}))
-	});
+	const { data: coursesData, isLoading, isFetching } = useTableQuery(getCourses, 'getCourses', filterForm);
+	const { mutate: deleteCourseMutate } = useTableMutation(deleteCourse, 'getCourses');
+	const { mutate: editCourseMutate } = useTableMutation(editCourse, 'getCourses');
+	const { mutate: createCourseMutate } = useTableMutation(createCourse, 'getCourses');
+	const { data: courseCategoriesData } = useLookupListQuery(getCourseCategory, 'getCourseCategories', 'categories', 'name');
 
 	const tableFilters = [
 		{ name: "search", label: "جستجو", placeholder: "نام، کدملی، شماره تلفن، نام کاربری", type: "text" },
@@ -113,27 +98,12 @@ function CoursesPage() {
 		{ name: "category_id", path: "category.id", type: "list", label: "دسته بندی", placeholder: "انتخاب دسته بندی", moreClasses: "", list: courseCategoriesData },
 	];
 
-	const { mutate: deleteCourseMutate } = useMutation({
-		mutationFn: deleteCourse,
-		onSuccess: () => queryClient.refetchQueries({ queryKey: ['getCourses'] })
-	});
-
-	const { mutate: editCourseMutate } = useMutation({
-		mutationFn: editCourse,
-		onSuccess: () => queryClient.refetchQueries({ queryKey: ['getCourses'] })
-	});
-
-	const { mutate: createCourseMutate } = useMutation({
-		mutationFn: createCourse,
-		onSuccess: () => queryClient.refetchQueries({ queryKey: ['getCourses'] })
-	});
-
 	return (
 		<div className="admin-page-container mt-4 mb-5 px-0 px-md-3 px-xl-5 px-0 px-md-3 px-xl-5">
 
 			<HeadingSection
 				title="مدیریت دوره ها"
-				subTitle="مشاهده، ویرایش اطلاعات وضعیت دسته بندی دوره ها"
+				subTitle="مشاهده و ویرایش اطلاعات دوره ها"
 				Icon={MdCategory}
 			/>
 

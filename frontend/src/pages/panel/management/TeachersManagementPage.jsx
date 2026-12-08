@@ -1,12 +1,11 @@
 import { useState } from "react";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { FiUsers, FiUser, FiUserCheck, FiBookOpen, FiTrash2, FiCalendar, FiPhone, FiMail, FiMapPin, FiCreditCard, FiLogIn, FiPower, FiImage, FiClipboard, FiBook, FiBookmark, FiShare2, FiActivity, FiHeart, FiTool, FiShield, FiBriefcase } from "react-icons/fi";
 
 import { educationLevelOptions, employmentStatusOptions, employmentTypeOptions, genderOptions, referralSourceOptions } from "constants/enums";
 import { createTeacher, deleteUser, editUser, getTeachers } from "services/user";
 import { formatNumber } from "utils/number";
 import { formatGregorianToJalaliDate } from "utils/date";
-import useDebounce from "hooks/useDebounce";
+import { useTableMutation, useTableQuery } from "hooks/useAppQuery";
 import Table from "components/common/panel/Table";
 import HeadingSection from "components/common/panel/HeadingSection";
 import StatsOverview from "components/common/panel/StatsOverview";
@@ -121,32 +120,11 @@ const initialFilterForm = { search: '', sort: 'newest', is_active: true, is_dele
 
 function TeachersManagementPage() {
     const [filterForm, setFilterForm] = useState(initialFilterForm);
-    const debouncedSearch = useDebounce(filterForm.search, 400);
-    const queryClient = useQueryClient();
 
-    const { data: teachersData, isFetching, isLoading } = useQuery({
-        queryKey: ['getTeachers', {
-            ...filterForm,
-            search: debouncedSearch
-        }],
-        queryFn: getTeachers,
-        placeholderData: previousData => previousData,
-    });
-
-    const { mutate: deleteUserMutate } = useMutation({
-        mutationFn: deleteUser,
-        onSuccess: () => queryClient.refetchQueries({ queryKey: ['getTeachers'] })
-    });
-
-    const { mutate: editUserMutate } = useMutation({
-        mutationFn: editUser,
-        onSuccess: () => queryClient.refetchQueries({ queryKey: ['getTeachers'] })
-    });
-
-    const { mutate: createTeacherMutate } = useMutation({
-        mutationFn: createTeacher,
-        onSuccess: () => queryClient.refetchQueries({ queryKey: ['getTeachers'] })
-    });
+    const { data: teachersData, isLoading, isFetching } = useTableQuery(getTeachers, 'getTeachers', filterForm);
+    const { mutate: deleteUserMutate } = useTableMutation(deleteUser, 'getTeachers');
+    const { mutate: editUserMutate } = useTableMutation(editUser, 'getTeachers');
+    const { mutate: createTeacherMutate } = useTableMutation(createTeacher, 'getTeachers');
 
     return (
         <div className="admin-page-container mt-4 mb-5 px-0 px-md-3 px-xl-5">

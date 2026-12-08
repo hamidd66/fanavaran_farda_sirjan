@@ -150,11 +150,11 @@ def get_terms_by_course(
         )
 
         if viewer_is_admin:
-            if is_deleted is not None:  
-                if is_deleted:
-                    query = query.filter(Term.deleted_at.isnot(None))
-                else:
-                    query = query.filter(Term.deleted_at.is_(None))
+            # if is_deleted is not None:
+            if is_deleted:
+                query = query.filter(Term.deleted_at.isnot(None))
+            else:
+                query = query.filter(Term.deleted_at.is_(None))
         else:
             query = query.filter(Term.deleted_at.is_(None))
 
@@ -297,7 +297,7 @@ def get_term_by_id(
         raise AppException(code=ResponseCode.INTERNAL_SERVER_ERROR, message="Failed to fetch term details") from e
 
 
-@router.patch("/{term_id}")
+@router.put("/{term_id}")
 async def update_term(
     term_id: UUID,
     data: str = Form(...),

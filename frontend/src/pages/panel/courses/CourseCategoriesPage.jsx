@@ -1,12 +1,11 @@
 import { useState } from 'react';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { FiUsers, FiUserCheck, FiBookOpen, FiTrash2, FiCalendar, FiCreditCard, FiPower, FiImage, FiFolder, FiLink, FiAlignRight, FiClock, FiList } from "react-icons/fi";
 import { MdCategory } from 'react-icons/md';
 
 import { createCourseCategory, deleteCourseCategory, editCourseCategory, getCourseCategory } from 'services/courseCategory';
 import { formatGregorianToJalaliDate } from 'utils/date';
 import { formatNumber } from 'utils/number';
-import useDebounce from 'hooks/useDebounce';
+import { useTableMutation, useTableQuery } from 'hooks/useAppQuery';
 import HeadingSection from 'components/common/panel/HeadingSection';
 import StatsOverview from 'components/common/panel/StatsOverview';
 import TableFilters from 'components/common/panel/TableFilters';
@@ -75,32 +74,11 @@ const initialFilterForm = { search: '', sort: 'newest', is_active: true, page: 1
 
 function CourseCategoriesPage() {
     const [filterForm, setFilterForm] = useState(initialFilterForm);
-    const debouncedSearch = useDebounce(filterForm.search, 400);
-    const queryClient = useQueryClient();
 
-    const { data: courseCategoriesData, isLoading, isFetching } = useQuery({
-        queryKey: ['getCourseCategories', {
-            ...filterForm,
-            search: debouncedSearch
-        }],
-        queryFn: getCourseCategory,
-        placeholderData: previousData => previousData,
-    });
-
-    const { mutate: deleteCategoryMutate } = useMutation({
-        mutationFn: deleteCourseCategory,
-        onSuccess: () => queryClient.refetchQueries({ queryKey: ['getCourseCategories'] })
-    });
-
-    const { mutate: editCategoryMutate } = useMutation({
-        mutationFn: editCourseCategory,
-        onSuccess: () => queryClient.refetchQueries({ queryKey: ['getCourseCategories'] })
-    });
-
-    const { mutate: createCategoryMutate } = useMutation({
-        mutationFn: createCourseCategory,
-        onSuccess: () => queryClient.refetchQueries({ queryKey: ['getCourseCategories'] })
-    });
+    const { data: courseCategoriesData, isLoading, isFetching } = useTableQuery(getCourseCategory, 'getCourseCategories', filterForm);
+    const { mutate: deleteCategoryMutate } = useTableMutation(deleteCourseCategory, 'getCourseCategories');
+    const { mutate: editCategoryMutate } = useTableMutation(editCourseCategory, 'getCourseCategories');
+    const { mutate: createCategoryMutate } = useTableMutation(createCourseCategory, 'getCourseCategories');
 
     return (
         <div className="admin-page-container mt-4 mb-5 px-0 px-md-3 px-xl-5">

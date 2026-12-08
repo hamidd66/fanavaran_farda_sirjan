@@ -1,12 +1,11 @@
 import { useState } from 'react';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { FiUsers, FiUser, FiUserCheck, FiBookOpen, FiTrash2, FiCalendar, FiPhone, FiMail, FiMapPin, FiCreditCard, FiLogIn, FiPower, FiImage, FiClipboard, FiBook, FiBookmark, FiShare2, FiActivity, FiPhoneCall, FiHeart, FiTool, FiShield } from "react-icons/fi";
 
 import { formatGregorianToJalaliDate } from 'utils/date';
 import { formatNumber } from 'utils/number';
 import { deleteUser, getStudents, editUser, createStudent } from 'services/user';
 import { educationLevelOptions, genderOptions, referralSourceOptions } from 'constants/enums';
-import useDebounce from 'hooks/useDebounce';
+import { useTableMutation, useTableQuery } from 'hooks/useAppQuery';
 import HeadingSection from 'components/common/panel/HeadingSection';
 import StatsOverview from 'components/common/panel/StatsOverview';
 import TableFilters from 'components/common/panel/TableFilters';
@@ -109,32 +108,11 @@ const initialFilterForm = { search: '', sort: 'newest', is_active: true, is_dele
 
 function StudentManagementPage() {
     const [filterForm, setFilterForm] = useState(initialFilterForm);
-    const debouncedSearch = useDebounce(filterForm.search, 400);
-    const queryClient = useQueryClient();
 
-    const { data: studentsData, isFetching, isLoading } = useQuery({
-        queryKey: ['getStudents', {
-            ...filterForm,
-            search: debouncedSearch
-        }],
-        queryFn: getStudents,
-        placeholderData: previousData => previousData,
-    });
-
-    const { mutate: deleteUserMutate } = useMutation({
-        mutationFn: deleteUser,
-        onSuccess: () => queryClient.refetchQueries({ queryKey: ['getStudents'] })
-    });
-
-    const { mutate: editUserMutate } = useMutation({
-        mutationFn: editUser,
-        onSuccess: () => queryClient.refetchQueries({ queryKey: ['getStudents'] })
-    });
-
-    const { mutate: createStudentMutate } = useMutation({
-        mutationFn: createStudent,
-        onSuccess: () => queryClient.refetchQueries({ queryKey: ['getStudents'] })
-    });
+    const { data: studentsData, isLoading, isFetching } = useTableQuery(getStudents, 'getStudents', filterForm);
+    const { mutate: deleteUserMutate } = useTableMutation(deleteUser, 'getStudents');
+    const { mutate: editUserMutate } = useTableMutation(editUser, 'getStudents');
+    const { mutate: createStudentMutate } = useTableMutation(createStudent, 'getStudents');
 
     return (
         <div className="admin-page-container mt-4 mb-5 px-0 px-md-3 px-xl-5">
@@ -143,7 +121,7 @@ function StudentManagementPage() {
                 title="مدیریت هنرجویان"
                 subTitle="مشاهده، ویرایش اطلاعات، سوابق آموزشی و وضعیت ثبت‌نام هنرجویان"
                 Icon={FiUsers}
-                // buttons={[{ text: "افزودن هنرجو", Icon: FiUserPlus, isActive: true, onClick: () => setIsAddModalOpen(true) }]}
+            // buttons={[{ text: "افزودن هنرجو", Icon: FiUserPlus, isActive: true, onClick: () => setIsAddModalOpen(true) }]}
             />
 
             <StatsOverview items={statsOverviewItems} />

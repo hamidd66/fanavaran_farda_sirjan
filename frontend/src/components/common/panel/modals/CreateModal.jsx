@@ -21,6 +21,11 @@ function CreateModal({ onClose, onConfirm, list }) {
         const objectData = { ...createForm };
         const formData = new FormData();
 
+        const urlParamField = list.find(field => field.isUrlParam);
+        const urlParam = urlParamField ? objectData[urlParamField.name] : null;
+
+        if (urlParamField) delete objectData[urlParamField.name];
+
         list.filter(field => field.type === "file").forEach(field => {
             const files = objectData[field.name];
             delete objectData[field.name];
@@ -34,7 +39,9 @@ function CreateModal({ onClose, onConfirm, list }) {
 
         formData.append("data", JSON.stringify(objectData));
 
-        onConfirm(formData);
+        if (urlParamField) onConfirm({ data: formData, urlParam });
+        else onConfirm(formData);
+
         onClose();
     }
 

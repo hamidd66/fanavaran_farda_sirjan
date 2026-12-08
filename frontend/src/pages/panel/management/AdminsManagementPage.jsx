@@ -1,12 +1,11 @@
 import { useState } from 'react';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { FiUsers, FiUser, FiUserCheck, FiBookOpen, FiTrash2, FiCalendar, FiPhone, FiMail, FiMapPin, FiCreditCard, FiLogIn, FiPower, FiImage, FiClipboard, FiBook, FiBookmark, FiShare2, FiActivity, FiHeart, FiTool, FiShield, FiBriefcase } from "react-icons/fi";
 
 import { educationLevelOptions, employmentStatusOptions, employmentTypeOptions, genderOptions, referralSourceOptions } from "constants/enums";
 import { createAdmin, deleteUser, editUser, getAdmins } from 'services/user';
 import { formatNumber } from "utils/number";
+import { useTableMutation, useTableQuery } from 'hooks/useAppQuery';
 import { formatGregorianToJalaliDate } from "utils/date";
-import useDebounce from 'hooks/useDebounce';
 import HeadingSection from 'components/common/panel/HeadingSection';
 import StatsOverview from 'components/common/panel/StatsOverview';
 import TableFilters from 'components/common/panel/TableFilters';
@@ -120,32 +119,11 @@ const initialFilterForm = { search: '', sort: 'newest', is_active: true, is_dele
 
 function AdminsManagementPage() {
     const [filterForm, setFilterForm] = useState(initialFilterForm);
-    const debouncedSearch = useDebounce(filterForm.search, 400);
-    const queryClient = useQueryClient();
 
-    const { data: adminsData, isFetching, isLoading } = useQuery({
-        queryKey: ['getAdmins', {
-            ...filterForm,
-            search: debouncedSearch
-        }],
-        queryFn: getAdmins,
-        placeholderData: previousData => previousData,
-    });
-
-    const { mutate: deleteUserMutate } = useMutation({
-        mutationFn: deleteUser,
-        onSuccess: () => queryClient.refetchQueries({ queryKey: ['getAdmins'] })
-    });
-
-    const { mutate: editUserMutate } = useMutation({
-        mutationFn: editUser,
-        onSuccess: () => queryClient.refetchQueries({ queryKey: ['getAdmins'] })
-    });
-
-    const { mutate: createAdminMutate } = useMutation({
-        mutationFn: createAdmin,
-        onSuccess: () => queryClient.refetchQueries({ queryKey: ['getAdmins'] })
-    });
+    const { data: adminsData, isLoading, isFetching } = useTableQuery(getAdmins, 'getAdmins', filterForm);
+    const { mutate: deleteUserMutate } = useTableMutation(deleteUser, 'getAdmins');
+    const { mutate: editUserMutate } = useTableMutation(editUser, 'getAdmins');
+    const { mutate: createAdminMutate } = useTableMutation(createAdmin, 'getAdmins');
 
     return (
         <div className="admin-page-container mt-4 mb-5 px-0 px-md-3 px-xl-5">

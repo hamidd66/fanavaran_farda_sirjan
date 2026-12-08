@@ -3,7 +3,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from typing import Optional, List
 from datetime import datetime
 
-from app.schemas.file_attachment import FileAttachmentOut
+from app.schemas.file_attachment import FileAttachmentSummary
 from app.schemas.user import UserOut
 from app.schemas.base_schema import BaseSchemaCreate
 
@@ -79,5 +79,5 @@ class TermOut(BaseModel):
     duration_hours: int = 0
     questions_count: int = 0
 
-    user: Optional[UserOut] = None
-    file_attachments: Optional[List[FileAttachmentOut]] = None
+    # user: Optional[UserOut] = None
+    files: list[FileAttachmentSummary] = Field(default_factory=list, validation_alias="file_attachments")
