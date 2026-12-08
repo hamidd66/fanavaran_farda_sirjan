@@ -1,7 +1,7 @@
-import { useGetUser } from "hooks/user";
+import { useUser } from "hooks/user";
 
 function AdminDashboard() {
-    const { user } = useGetUser();
+    const { user } = useUser();
 
     return (
         <div className="mt-5 d-flex align-items-center justify-content-around">

@@ -9,7 +9,7 @@ import { registerStudent } from 'services/user';
 import FormInput from 'components/forms/FormInput';
 import { FormChangeHandler, areRequiredFieldsFilled } from 'utils/form';
 
-export const registerStudentFields = [
+const registerStudentFields = [
     { name: "avatar", type: "file", label: "", placeholder: "", moreClasses: "" },
     { name: "username", type: "text", label: "نام کاربری", placeholder: "name1234", moreClasses: "direction-ltr" },
     { name: "national_code", type: "text", label: "کد ملی", placeholder: "3060000000", moreClasses: "letter-spacing-3 direction-ltr" },

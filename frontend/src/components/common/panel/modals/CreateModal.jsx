@@ -5,7 +5,7 @@ import { FormChangeHandler } from 'utils/form';
 import FormInput from 'components/forms/FormInput';
 import "./createModal.css"
 
-function CreateModal({ isOpen, onClose, onConfirm, list }) {
+function CreateModal({ onClose, onConfirm, list }) {
     const initialCreateForm = Object.fromEntries(
         list.map(item => [
             item.name,
@@ -30,7 +30,6 @@ function CreateModal({ isOpen, onClose, onConfirm, list }) {
         onClose();
     }
 
-    if (!isOpen) return null
     return (
         <div className="admin-modal-overlay" onClick={onClose}>
             <div className="admin-modal-container" onClick={(e) => e.stopPropagation()}>

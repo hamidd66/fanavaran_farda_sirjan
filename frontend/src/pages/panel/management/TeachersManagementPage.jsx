@@ -124,12 +124,13 @@ function TeachersManagementPage() {
     const debouncedSearch = useDebounce(filterForm.search, 400);
     const queryClient = useQueryClient();
 
-    const { data: teachersData } = useQuery({
+    const { data: teachersData, isFetching, isLoading } = useQuery({
         queryKey: ['getTeachers', {
             ...filterForm,
             search: debouncedSearch
         }],
-        queryFn: getTeachers
+        queryFn: getTeachers,
+        placeholderData: (previousData) => previousData,
     });
 
     const { mutate: deleteUserMutate } = useMutation({
@@ -172,6 +173,9 @@ function TeachersManagementPage() {
                 actions={['edit', 'delete']}
                 emptyMessage="هیچ مدرسی با مشخصات وارد شده یافت نشد."
                 primaryField="person.full_name"
+
+                isFetching={isFetching}
+                isLoading={isLoading}
 
                 editList={editTeacherFields}
                 onEdit={editUserMutate}

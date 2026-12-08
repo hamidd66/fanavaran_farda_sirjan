@@ -3,12 +3,12 @@ import { Navigate, Outlet } from "react-router-dom";
 import toast from "react-hot-toast";
 
 import { getActiveRole } from "utils/user";
-import { useGetUser } from "hooks/user";
+import { useUser } from "hooks/user";
 import { roles } from "constants/enums";
 
 function RoleGuard({ role }) {
-    const { user, isPending, isError } = useGetUser();
-    const { roleTitle, isPossibility, isExist, isAccess, isActive } = getActiveRole(user, role);
+    const { user, isPending, isError } = useUser();
+    const { roleTitle, isPossibility, isExist, isAccess, isActive } = getActiveRole(user, role) ?? {};
 
     useEffect(() => {
         if (isPending || isError || isPossibility || !user) {
@@ -23,9 +23,9 @@ function RoleGuard({ role }) {
         else if (!isActive)
             toast.error(`نقش ${roleTitle} غیر فعال شده است`, { id: "no-access-to-role" })
 
-    }, [isPending, isPossibility, user]);
+    }, [isPending, isPossibility, user, isAccess, isActive, isError, isExist, role, roleTitle]);
 
-    if (isPending || isError) return null
+    if (isPending || isError || !user) return null;
     if (!isPossibility || !isExist) return <Navigate to="/panel" replace />
     return <Outlet />
 }

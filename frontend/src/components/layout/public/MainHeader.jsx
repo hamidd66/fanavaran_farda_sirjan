@@ -5,11 +5,11 @@ import { Link, useNavigate } from 'react-router-dom'
 
 import styles from './mainHeader.module.css'
 import { navLinks } from 'constants/ui/home';
-import { useGetUser } from 'hooks/user';
+import { useUser } from 'hooks/user';
 
 function MainHeader() {
     const navigate = useNavigate();
-    const { user, isError } = useGetUser();
+    const { user, isError } = useUser();
     const { setShowOffcanvas } = useMainOffcanvas();
 
     return (

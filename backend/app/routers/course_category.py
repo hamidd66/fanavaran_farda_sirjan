@@ -145,7 +145,7 @@ def get_course_categories(
                 or_(
                     CourseCategory.name.ilike(search_term),
                     CourseCategory.slug.ilike(search_term),
-                    CourseCategory.description.ilike(search_term)
+                    # CourseCategory.description.ilike(search_term)
                 )
             )
 

@@ -2,12 +2,12 @@ import { useEffect } from "react";
 import { Navigate } from "react-router-dom";
 import toast from "react-hot-toast";
 
-import { useGetUser } from "hooks/user";
+import { useUser } from "hooks/user";
 import { getStorage, setStorage } from "utils/storage";
 import { getActiveRole, getDefaultPanel } from "utils/user";
 
 function DefaultPanelRedirect() {
-    const { user, isPending, isError } = useGetUser();
+    const { user, isPending, isError } = useUser();
 
     const firstRole = user ? getDefaultPanel(user) : null;
     const prevPanel = getStorage("lastPanel", firstRole);
@@ -29,7 +29,7 @@ function DefaultPanelRedirect() {
     useEffect(() => {
         if (user && panelName && prevPanel != panelName) 
             setStorage("lastPanel", panelName);
-    }, [user, panelName]);
+    }, [user, panelName, prevPanel]);
 
 
     if (isPending) return null

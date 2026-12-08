@@ -13,7 +13,7 @@ import "./userDetailsPage.css";
 export default function UserDetailsPage() {
     const params = useParams();
 
-    const { data: userData, isError, isPending } = useQuery({
+    const { data: userData, isPending } = useQuery({
         queryKey: ["getUser", params.id],
         queryFn: getUserById,
     })

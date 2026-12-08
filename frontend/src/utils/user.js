@@ -1,5 +1,7 @@
 export const getDefaultPanel = user => {
-    const firstRole = user?.roles?.findLast(
+    if (!user) return;
+
+    const firstRole = user.roles?.findLast(
         role => role.is_access && role.is_active
     );
 
@@ -7,7 +9,9 @@ export const getDefaultPanel = user => {
 };
 
 export const getActiveRole = (user, role) => {
-    const userRole = user?.roles?.find(
+    if (!user || !role) return;
+
+    const userRole = user.roles?.find(
         userRole => userRole.name === role
     );
 

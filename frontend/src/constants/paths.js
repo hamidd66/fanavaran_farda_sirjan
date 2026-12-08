@@ -15,8 +15,9 @@ const paths = [
     "lib",
     "hooks",
     "guards",
-    "context",
+    "contexts",
     "features",
+    "providers",
 ];
 
 export default paths

@@ -77,12 +77,13 @@ function CourseCategoriesPage() {
     const debouncedSearch = useDebounce(filterForm.search, 400);
     const queryClient = useQueryClient();
 
-    const { data: courseCategoriesData } = useQuery({
+    const { data: courseCategoriesData, isLoading, isFetching } = useQuery({
         queryKey: ['getCourseCategories', {
             ...filterForm,
             search: debouncedSearch
         }],
-        queryFn: getCourseCategory
+        queryFn: getCourseCategory,
+        placeholderData: (previousData) => previousData,
     });
 
     const { mutate: deleteCategoryMutate } = useMutation({
@@ -125,6 +126,9 @@ function CourseCategoriesPage() {
                 actions={['edit', 'delete']}
                 emptyMessage="هیچ دسته بندی با مشخصات وارد شده یافت نشد."
                 primaryField="name"
+
+                isLoading={isLoading}
+                isFetching={isFetching}
 
                 editList={editCourseCategoryFields}
                 onEdit={editCategoryMutate}

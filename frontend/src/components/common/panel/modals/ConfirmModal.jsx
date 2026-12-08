@@ -2,7 +2,6 @@ import { FiAlertCircle, FiX } from "react-icons/fi"
 import "./confirmModal.css"
 
 function ConfirmModal({
-    isOpen,
     onClose,
     onConfirm,
     confirmText = "تأیید",
@@ -14,7 +13,6 @@ function ConfirmModal({
     primaryInfo,
     note
 }) {
-    if (!isOpen) return null
     return (
         <div className="admin-modal-overlay" onClick={onClose}>
             <div

@@ -1,4 +1,4 @@
-import { BsAwardFill, BsBarChartFill, BsCalendarWeekFill, BsCardText, BsClipboardCheckFill, BsFillMortarboardFill, BsFillPeopleFill, BsFillPersonCheckFill, BsGraphUpArrow, BsJournalCode, BsMortarboard, BsPersonGear, BsPersonWorkspace, BsWallet2, BsWindowStack } from "react-icons/bs"
+import { BsAwardFill, BsBarChartFill, BsCardText, BsFillMortarboardFill, BsFillPeopleFill, BsFillPersonCheckFill, BsGraphUpArrow, BsMortarboard, BsPersonGear, BsPersonWorkspace, BsWallet2, BsWindowStack } from "react-icons/bs"
 import { MdCategory, MdDateRange, MdEventNote, MdLibraryBooks, MdOutlineVideoLibrary, MdSchool } from "react-icons/md";
 
 

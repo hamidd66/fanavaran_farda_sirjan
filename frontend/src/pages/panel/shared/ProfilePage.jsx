@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import { FiUsers, FiEdit2, FiEye, FiUser, FiUserCheck, FiBookOpen, FiCalendar, FiPhone, FiMail, FiMapPin, FiCreditCard, FiLogIn, FiImage, FiBook, FiBookmark, FiShare2, FiActivity, FiPhoneCall, FiHeart, FiTool, FiShield, FiBriefcase } from "react-icons/fi";
 import { useMutation } from "@tanstack/react-query";
 import toast from "react-hot-toast";
@@ -6,7 +6,7 @@ import toast from "react-hot-toast";
 import { educationLevelOptions, employmentStatusOptions, employmentTypeOptions, genderOptions, referralSourceOptions } from "constants/enums";
 import { editUser } from "services/user";
 import { FormChangeHandler } from "utils/form";
-import { useGetUser } from "hooks/user";
+import { useUser } from "hooks/user";
 import { getValue } from "utils/objects";
 import { formatGregorianToJalaliDate } from "utils/date";
 import { formatNumber } from "utils/number";
@@ -70,6 +70,17 @@ const editFields = [
     { name: "parent_phone", path: "person.student_profile.parent_phone", type: "text", label: "شماره تلفن پدر", placeholder: "09000000000", moreClasses: "direction-ltr letter-spacing-3" },
 ];
 
+const createEditForm = user => {
+    return Object.fromEntries(
+        editFields.map(item => [
+            item.name,
+            item.type === "file"
+                ? null
+                : getValue(user, item.path) ?? ""
+        ])
+    );
+};
+
 const initialEditForm = Object.fromEntries(
     editFields.map(item => [
         item.name,
@@ -79,10 +90,20 @@ const initialEditForm = Object.fromEntries(
 function ProfilePage() {
     const [viewOrEdit, setViewOrEdit] = useState('view');
     const [editForm, setEditForm] = useState(initialEditForm);
-    const { user, refetch } = useGetUser();
+    const { user, refetch } = useUser();
     const editChangeHandler = FormChangeHandler(setEditForm);
-    
+
     let isUser = user.roles.some(i => i.name == 'student');
+
+    const handleEdit = () => {
+        if (viewOrEdit === 'view'){
+            setEditForm(createEditForm(user));
+            setViewOrEdit('edit')
+        }
+        else{
+            setViewOrEdit('view')
+        }
+    };
 
     const { mutate } = useMutation({
         mutationFn: editUser,
@@ -93,11 +114,6 @@ function ProfilePage() {
         onError: () => toast.error('ویرایش اطلاعات با مشکل مواجه شد', { id: 'editError' }),
         meta: { skipGlobalError: true },
     });
-
-    useEffect(() => {
-        if (!!user)
-            setPrevData();
-    }, [user]);
 
     const formHandler = e => {
         e.preventDefault();
@@ -113,29 +129,13 @@ function ProfilePage() {
         mutate({ id: user.id, data: formData });
     }
 
-    const setPrevData = () => {
-        setEditForm(prev => {
-            const newData = {};
-
-            Object.keys(prev).forEach(key => {
-                const field = editFields.find(i => i.name == key);
-                if (field.type === "file")
-                    newData[key] = null;
-                else
-                    newData[key] = getValue(user, field.path) || '';
-            });
-
-            return newData;
-        });
-    }
-
     return (
         <div className="admin-page-container mt-4 mb-5">
             <HeadingSection
                 title="پروفایل"
                 subTitle="مشاهده و ویرایش اطلاعات کاربری"
                 Icon={FiUser}
-                buttons={[{ text: viewOrEdit == 'view' ? 'ویرایش' : 'نمایش', Icon: viewOrEdit == 'view' ? FiEdit2 : FiEye, isActive: true, onClick: () => setViewOrEdit(prev => prev == 'view' ? 'edit' : 'view') }]}
+                buttons={[{ text: viewOrEdit == 'view' ? 'ویرایش' : 'نمایش', Icon: viewOrEdit == 'view' ? FiEdit2 : FiEye, isActive: true, onClick: handleEdit }]}
             />
 
             {viewOrEdit == 'view' ? (
@@ -209,7 +209,6 @@ function ProfilePage() {
 
                     <div className="d-flex">
                         <button type="button" className="admin-btn-secondary m-1" onClick={() => {
-                            setPrevData();
                             setViewOrEdit('view');
                         }}>
                             انصراف

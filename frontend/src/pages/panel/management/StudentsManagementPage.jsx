@@ -112,12 +112,13 @@ function StudentManagementPage() {
     const debouncedSearch = useDebounce(filterForm.search, 400);
     const queryClient = useQueryClient();
 
-    const { data: studentsData } = useQuery({
+    const { data: studentsData, isFetching, isLoading } = useQuery({
         queryKey: ['getStudents', {
             ...filterForm,
             search: debouncedSearch
         }],
-        queryFn: getStudents
+        queryFn: getStudents,
+        placeholderData: (previousData) => previousData,
     });
 
     const { mutate: deleteUserMutate } = useMutation({
@@ -162,6 +163,9 @@ function StudentManagementPage() {
                 emptyMessage="هیچ هنرجویی با مشخصات وارد شده یافت نشد."
                 primaryField="person.full_name"
                 // rowStyle={student => ({ opacity: student.is_active ? 1 : 0.7 })}
+
+                isFetching={isFetching}
+                isLoading={isLoading}
 
                 editList={editStudentFields}
                 onEdit={editUserMutate}

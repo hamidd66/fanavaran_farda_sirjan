@@ -123,12 +123,13 @@ function AdminsManagementPage() {
     const debouncedSearch = useDebounce(filterForm.search, 400);
     const queryClient = useQueryClient();
 
-    const { data: adminsData } = useQuery({
+    const { data: adminsData, isFetching, isLoading } = useQuery({
         queryKey: ['getAdmins', {
             ...filterForm,
             search: debouncedSearch
         }],
-        queryFn: getAdmins
+        queryFn: getAdmins,
+        placeholderData: (previousData) => previousData,
     });
 
     const { mutate: deleteUserMutate } = useMutation({
@@ -171,6 +172,9 @@ function AdminsManagementPage() {
                 actions={['edit', 'delete']}
                 emptyMessage="هیچ ادمینی با مشخصات وارد شده یافت نشد."
                 primaryField="person.full_name"
+
+                isFetching={isFetching}
+                isLoading={isLoading}
 
                 editList={editAdminsFields}
                 onEdit={editUserMutate}

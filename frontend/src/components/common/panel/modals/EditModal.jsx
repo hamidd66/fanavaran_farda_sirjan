@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { FiEdit2, FiX } from "react-icons/fi";
 
 import { FormChangeHandler } from "utils/form";
@@ -6,54 +6,39 @@ import { getValue } from "utils/objects";
 import FormInput from "components/forms/FormInput";
 import "./editModal.css"
 
-function EditModal({ isOpen, onClose, onConfirm, primaryInfo, list, data }) {
-    const initialEditForm = Object.fromEntries(
+const createEditForm = (data, list) => {
+    return Object.fromEntries(
         list.map(item => [
             item.name,
-            item.type === "file" ? null : "",
+            item.type === "file"
+                ? null
+                : getValue(data, item.path) ?? ""
         ])
     );
-    const [editForm, setEditForm] = useState(initialEditForm);
+};
+function EditModal({ onClose, onConfirm, primaryInfo, list, data }) {
+    const [editForm, setEditForm] = useState(() => createEditForm(data, list));
     const editChangeHandler = FormChangeHandler(setEditForm);
-
-    useEffect(() => {
-        if (!!data) {
-            setEditForm(prev => {
-                const newData = {};
-
-                Object.keys(prev).forEach(key => {
-                    const field = list.find(i => i.name == key);
-                    if (field.type === "file")
-                        newData[key] = null;
-                    else
-                        newData[key] = getValue(data, field.path) ?? '';
-                });
-
-                return newData;
-            });
-        }
-    }, [data]);
 
     const formHandler = e => {
         e.preventDefault();
 
         const objectData = { ...editForm };
         const formData = new FormData();
-        
+
         list.filter(field => field.type === "file").forEach(field => {
             const file = objectData[field.name];
             delete objectData[field.name];
-            
+
             if (file) formData.append(field.name, file);
         });
-        
+
         formData.append("data", JSON.stringify(objectData));
 
         onConfirm({ id: data?.id, data: formData });
         onClose();
     }
 
-    if (!isOpen) return null
     return (
         <div className="admin-modal-overlay" onClick={onClose}>
             <div

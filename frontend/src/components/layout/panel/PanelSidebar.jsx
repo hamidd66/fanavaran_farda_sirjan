@@ -17,23 +17,33 @@ function PanelSidebar({ user, refetch, sidebarOpen, setSidebarOpen }) {
     const queryClient = useQueryClient();
     const panelName = location.pathname.split("/")[2];
     const itemAccessible = accessibleItems.find(r => r.role == panelName);
-    const [openMenu, setOpenMenu] = useState(null);
 
-    const toggleMenu = groupName => {
-        setOpenMenu(prev => prev === groupName ? null : groupName);
-    };
+    const [menuState, setMenuState] = useState(null);
 
     const openGroupList = itemAccessible?.groups.find(group => (
         group.items.some(item => item.path == location.pathname.split("/").at(-1))
     ))?.name
 
-    useEffect(() => {
-        setOpenMenu(openGroupList ?? null);
-    }, [location.pathname, openGroupList]);
+    const openMenu = menuState?.pathname === location.pathname
+        ? menuState.value
+        : (openGroupList ?? null);
+
+    const toggleMenu = groupName => {
+        setMenuState(prev => {
+            const currentMenu = prev?.pathname === location.pathname
+                ? prev.value
+                : (openGroupList ?? null);
+
+            return {
+                pathname: location.pathname,
+                value: currentMenu === groupName ? null : groupName
+            };
+        });
+    };
 
     useEffect(() => {
         if (panelName) setStorage("lastPanel", panelName);
-    }, [location.pathname]);
+    }, [location.pathname, panelName]);
 
     const handleMobileNavClick = () => {
         if (window.innerWidth < 992) {

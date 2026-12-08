@@ -1,13 +1,14 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { FiEdit2, FiTrash2 } from 'react-icons/fi';
 import { Button } from 'react-bootstrap';
 
 import { getValue } from 'utils/objects';
-import ConfirmModal from './modals/ConfirmModal';
-import DetailsModal from './modals/DetailsModal';
-import EditModal from './modals/EditModal';
-import CreateModal from './modals/CreateModal';
 import './table.css';
+
+const ConfirmModal = lazy(() => import('./modals/ConfirmModal'))
+const DetailsModal = lazy(() => import('./modals/DetailsModal'))
+const EditModal = lazy(() => import('./modals/EditModal'))
+const CreateModal = lazy(() => import('./modals/CreateModal'))
 
 const defaultTitles = (key) => String(key)
     .replace(/([A-Z])/g, ' $1')
@@ -22,6 +23,9 @@ function Table({
     primaryField,
     emptyMessage = 'داده‌ای برای نمایش وجود ندارد.',
     rowStyle,
+
+    isLoading,
+    isFetching,
 
     editList,
     onEdit,
@@ -85,15 +89,16 @@ function Table({
                     />
                 );
 
-            case 'image':
+            case 'image': {
                 const image = typeof value === 'string' ? value : value?.src;
                 return image ? (
                     <img className="reusable-table-image" src={image} alt={column.alt?.(row) || column.title} />
                 ) : (
                     <span className="reusable-table-image-placeholder">{column.fallback?.(row) || '—'}</span>
                 );
+            }
 
-            case 'progress':
+            case 'progress': {
                 const progress = typeof value === 'object' && value !== null ? value : { value };
                 const percent = Math.min(100, Math.max(0, Number(progress.value) || 0));
                 return (
@@ -104,6 +109,7 @@ function Table({
                         <span>{progress.label ?? `${percent}%`}</span>
                     </div>
                 );
+            }
 
             case 'boolean':
                 if (column.render) return value;
@@ -112,9 +118,10 @@ function Table({
             case 'badge':
                 return <span className={column.badgeClass || 'reusable-table-badge'} style={column.badgeStyle}>{value ?? '—'}</span>;
 
-            case 'link':
+            case 'link': {
                 const link = typeof value === 'object' && value !== null ? value : { text: value, href: value };
                 return link.href ? <a href={link.href} target={column.target || '_blank'} rel="noreferrer" style={column.linkStyle}>{link.text ?? link.href}</a> : (link.text ?? '—');
+            }
 
             case 'list':
                 return Array.isArray(value) ? value.join(column.separator ?? '، ') : (value ?? '—');
@@ -139,97 +146,115 @@ function Table({
                         <h3 className='fw-bolder fs-5 m-0'>جدول اطلاعات</h3>
                         <Button className='px-5' onClick={() => setCreateData(true)}>افزودن</Button>
                     </div>
-                    <table className="reusable-table text-center">
 
-                        <thead>
-                            <tr>
-                                {selectedColumns.map((column) => (
-                                    <th key={column.key} style={{ width: column.width }} data-priority={column.priority}>
-                                        {column.title ?? defaultTitles(column.key)}
-                                    </th>
-                                ))}
-                                {showActions && <th className="reusable-table-actions-header">عملیات</th>}
-                            </tr>
-                        </thead>
+                    {isLoading ? (
+                        <p>درحال گرفتن داده ها...</p>
+                    ) : (
+                        <table className="reusable-table text-center">
 
-                        <tbody>
-                            {rows.length ? rows.map((row, rowIndex) => (
-                                <tr
-                                    key={row.id ?? rowIndex}
-                                    onClick={() => setDetailsData(row, rowIndex)}
-                                    onKeyDown={(event) => {
-                                        if (event.key === 'Enter' || event.key === ' ') {
-                                            event.preventDefault();
-                                            setDetailsData(row, rowIndex);
-                                        }
-                                    }}
-                                    tabIndex={0}
-                                    className='reusable-table-clickable-row'
-                                    style={rowStyle?.(row, rowIndex)}
-                                >
-                                    {selectedColumns.map((column) => (
-                                        <td key={column.key} data-priority={column.priority} className={column.className} style={typeof column.cellStyle === 'function' ? column.cellStyle(row, rowIndex) : column.cellStyle}>
-                                            {renderCell(column, row, rowIndex)}
-                                        </td>
-                                    ))}
-                                    {showActions && (
-                                        <td className="reusable-table-actions-cell" onClick={(event) => event.stopPropagation()}>
-                                            <div className="reusable-table-actions">
-                                                {actionList.includes('edit') && onEdit && (
-                                                    <button type="button" className="reusable-table-action edit" title="ویرایش" onClick={() => setEditData(row)}>
-                                                        <FiEdit2 size={16} />
-                                                    </button>
-                                                )}
-                                                {actionList.includes('delete') && onDelete && (
-                                                    <button type="button" className="reusable-table-action delete" title="حذف" onClick={() => setDeleteData(row)}>
-                                                        <FiTrash2 size={16} />
-                                                    </button>
-                                                )}
-                                            </div>
-                                        </td>
-                                    )}
-                                </tr>
-                            )) : (
+                            <thead>
                                 <tr>
-                                    <td colSpan={selectedColumns.length + (showActions ? 1 : 0)} className="reusable-table-empty">{emptyMessage}</td>
+                                    {selectedColumns.map((column) => (
+                                        <th key={column.key} style={{ width: column.width }} data-priority={column.priority}>
+                                            {column.title ?? defaultTitles(column.key)}
+                                        </th>
+                                    ))}
+                                    {showActions && <th className="reusable-table-actions-header">عملیات</th>}
                                 </tr>
-                            )}
-                        </tbody>
+                            </thead>
 
-                    </table>
+                            <tbody>
+                                {isFetching ? (
+                                    <tr>
+                                        <td colSpan={selectedColumns.length + (showActions ? 1 : 0)} className="reusable-table-empty">در انتظار فیلتر جدید</td>
+                                    </tr>
+                                ) : (
+                                    <>
+                                        {rows.length ? rows.map((row, rowIndex) => (
+                                            <tr
+                                                key={row.id ?? rowIndex}
+                                                onClick={() => setDetailsData(row, rowIndex)}
+                                                onKeyDown={(event) => {
+                                                    if (event.key === 'Enter' || event.key === ' ') {
+                                                        event.preventDefault();
+                                                        setDetailsData(row, rowIndex);
+                                                    }
+                                                }}
+                                                tabIndex={0}
+                                                className='reusable-table-clickable-row'
+                                                style={rowStyle?.(row, rowIndex)}
+                                            >
+                                                {selectedColumns.map((column) => (
+                                                    <td key={column.key} data-priority={column.priority} className={column.className} style={typeof column.cellStyle === 'function' ? column.cellStyle(row, rowIndex) : column.cellStyle}>
+                                                        {renderCell(column, row, rowIndex)}
+                                                    </td>
+                                                ))}
+                                                {showActions && (
+                                                    <td className="reusable-table-actions-cell" onClick={(event) => event.stopPropagation()}>
+                                                        <div className="reusable-table-actions">
+                                                            {actionList.includes('edit') && onEdit && (
+                                                                <button type="button" className="reusable-table-action edit" title="ویرایش" onClick={() => setEditData(row)}>
+                                                                    <FiEdit2 size={16} />
+                                                                </button>
+                                                            )}
+                                                            {actionList.includes('delete') && onDelete && (
+                                                                <button type="button" className="reusable-table-action delete" title="حذف" onClick={() => setDeleteData(row)}>
+                                                                    <FiTrash2 size={16} />
+                                                                </button>
+                                                            )}
+                                                        </div>
+                                                    </td>
+                                                )}
+                                            </tr>
+                                        )) : (
+                                            <tr>
+                                                <td colSpan={selectedColumns.length + (showActions ? 1 : 0)} className="reusable-table-empty">{emptyMessage}</td>
+                                            </tr>
+                                        )}
+                                    </>
+                                )}
+                            </tbody>
+                        </table>
+                    )}
                 </div>
             </div>
-            <ConfirmModal
-                isOpen={!!deleteData}
-                onClose={() => setDeleteData(null)}
-                primaryInfo={getValue(deleteData, primaryField)}
-                onConfirm={() => onDelete?.(deleteData?.id)}
-                note="توجه: اطلاعات از پایگاه داده به صورت فیزیکی حذف نخواهد شد و صرفاً وضعیت آن به «غیرفعال» تغییر می‌یابد."
-                Icon={FiTrash2}
-                title='آیا از حذف اطلاعات اطمینان دارید ؟'
-                confirmText='حذف'
-            />
-            <DetailsModal
-                isOpen={!!detailsData}
-                onClose={() => setDetailsData(null)}
-                primaryInfo={getValue(detailsData, primaryField)}
-                list={detailsList}
-                data={detailsData}
-            />
-            <EditModal
-                isOpen={!!editData}
-                onClose={() => setEditData(null)}
-                primaryInfo={getValue(editData, primaryField)}
-                list={editList}
-                data={editData}
-                onConfirm={onEdit}
-            />
-            <CreateModal
-                isOpen={createData}
-                onClose={() => setCreateData(null)}
-                list={createList}
-                onConfirm={onCreate}
-            />
+            <Suspense fallback={null}>
+                {!!deleteData && (
+                    <ConfirmModal
+                        onClose={() => setDeleteData(null)}
+                        primaryInfo={getValue(deleteData, primaryField)}
+                        onConfirm={() => onDelete?.(deleteData?.id)}
+                        note="توجه: اطلاعات از پایگاه داده به صورت فیزیکی حذف نخواهد شد و صرفاً وضعیت آن به «غیرفعال» تغییر می‌یابد."
+                        Icon={FiTrash2}
+                        title='آیا از حذف اطلاعات اطمینان دارید ؟'
+                        confirmText='حذف'
+                    />
+                )}
+                {!!detailsData && (
+                    <DetailsModal
+                    onClose={() => setDetailsData(null)}
+                    primaryInfo={getValue(detailsData, primaryField)}
+                    list={detailsList}
+                    data={detailsData}
+                    />
+                )}
+                {!!editData && (
+                    <EditModal
+                    onClose={() => setEditData(null)}
+                    primaryInfo={getValue(editData, primaryField)}
+                    list={editList}
+                    data={editData}
+                    onConfirm={onEdit}
+                    />
+                )}
+                {createData && (
+                    <CreateModal
+                    onClose={() => setCreateData(null)}
+                    list={createList}
+                    onConfirm={onCreate}
+                    />
+                )}
+            </Suspense>
         </>
     );
 }

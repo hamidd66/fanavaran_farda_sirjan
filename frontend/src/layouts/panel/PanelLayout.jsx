@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { Navigate, Outlet } from 'react-router-dom'
 
-import { useGetUser } from 'hooks/user';
+import { useUser } from 'hooks/user';
 import PanelHeader from 'components/layout/panel/PanelHeader';
 import PanelSidebar from 'components/layout/panel/PanelSidebar';
 import "./panelLayout.css"
 
 function PanelLayout() {
-  const { user, isPending, isError, refetch } = useGetUser();
+  const { user, isPending, isError, refetch } = useUser();
   const [sidebarOpen, setSidebarOpen] = useState(true);
 
   if (isError) return <Navigate to="/" />

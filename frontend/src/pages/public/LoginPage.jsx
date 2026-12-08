@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Navigate } from 'react-router-dom';
-import { useGetUser } from 'hooks/user';
+import { useUser } from 'hooks/user';
 import { Nav } from 'react-bootstrap';
 
 import Login from 'features/auth/Login';
@@ -9,7 +9,7 @@ import './loginPage.css';
 
 function LoginPage() {
   const [changeAuth, setChangeAuth] = useState("login");
-  const { isPending, isSuccess, refetch } = useGetUser();
+  const { isPending, isSuccess, refetch } = useUser();
 
   if (isPending) return null
   if (isSuccess) return <Navigate to="/panel" replace />

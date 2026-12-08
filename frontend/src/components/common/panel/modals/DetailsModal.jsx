@@ -5,8 +5,7 @@ import { formatGregorianToJalaliDate } from "utils/date";
 import { formatNumber } from "utils/number";
 import "./detailsModal.css"
 
-function DetailsModal({ isOpen, onClose, primaryInfo, list, data }) {
-    if (!isOpen) return null
+function DetailsModal({ onClose, primaryInfo, list, data }) {
     return (
         <div className="admin-modal-overlay" onClick={onClose}>
             <div className="admin-modal-box user-details-modal" style={{ maxWidth: '750px' }} onClick={(e) => e.stopPropagation()}>
