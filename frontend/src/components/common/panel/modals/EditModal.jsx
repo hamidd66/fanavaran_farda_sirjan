@@ -24,22 +24,29 @@ function EditModal({ onClose, onConfirm, primaryInfo, list, data }) {
         e.preventDefault();
 
         const objectData = { ...editForm };
-        const formData = new FormData();
 
-        list.filter(field => field.type === "file").forEach(field => {
-            const files = objectData[field.name];
-            delete objectData[field.name];
+        const hasFileField = list.some(field => field.type === "file");
+        if (hasFileField) {
+            const formData = new FormData();
 
-            if (Array.isArray(files)) {
-                files.forEach(file => formData.append(field.name, file));
-            } else if (files instanceof File) {
-                formData.append(field.name, files);
-            }
-        });
+            list.filter(field => field.type === "file").forEach(field => {
+                const files = objectData[field.name];
+                delete objectData[field.name];
 
-        formData.append("data", JSON.stringify(objectData));
+                if (Array.isArray(files)) {
+                    files.forEach(file => formData.append(field.name, file));
+                } else if (files instanceof File) {
+                    formData.append(field.name, files);
+                }
+            });
 
-        onConfirm({ id: data?.id, data: formData });
+            formData.append("data", JSON.stringify(objectData));
+            onConfirm({ id: data?.id, data: formData });
+        }
+        else {
+            onConfirm({ id: data?.id, data: objectData });
+        }
+
         onClose();
     }
 

@@ -114,11 +114,11 @@ def get_term_sessions(
         )
         
         if viewer_is_admin:
-            if is_deleted is not None:
-                if is_deleted:
-                    query = query.filter(TermSession.deleted_at.isnot(None))
-                else:
-                    query = query.filter(TermSession.deleted_at.is_(None))
+            # if is_deleted is not None:
+            if is_deleted:
+                query = query.filter(TermSession.deleted_at.isnot(None))
+            else:
+                query = query.filter(TermSession.deleted_at.is_(None))
         else:
             query = query.filter(TermSession.deleted_at.is_(None))
             
@@ -231,7 +231,7 @@ def get_term_session_by_id(
         raise AppException(code=ResponseCode.INTERNAL_SERVER_ERROR, message="Failed to fetch term session details") from e
 
 
-@router.patch("/{session_id}")
+@router.put("/{session_id}")
 def update_term_session(
     session_id: UUID,
     data: TermSessionUpdate,

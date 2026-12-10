@@ -19,28 +19,37 @@ function CreateModal({ onClose, onConfirm, list }) {
         e.preventDefault();
 
         const objectData = { ...createForm };
-        const formData = new FormData();
 
         const urlParamField = list.find(field => field.isUrlParam);
         const urlParam = urlParamField ? objectData[urlParamField.name] : null;
-
         if (urlParamField) delete objectData[urlParamField.name];
 
-        list.filter(field => field.type === "file").forEach(field => {
-            const files = objectData[field.name];
-            delete objectData[field.name];
+        const hasFileField = list.some(field => field.type === "file");
+        let data;
+        if (hasFileField) {
+            const formData = new FormData();
 
-            if (Array.isArray(files)) {
-                files.forEach(file => formData.append(field.name, file));
-            } else if (files instanceof File) {
-                formData.append(field.name, files);
-            }
-        });
+            list.filter(field => field.type === "file").forEach(field => {
+                const files = objectData[field.name];
+                delete objectData[field.name];
 
-        formData.append("data", JSON.stringify(objectData));
+                if (Array.isArray(files)) {
+                    files.forEach(file => formData.append(field.name, file));
+                } else if (files instanceof File) {
+                    formData.append(field.name, files);
+                }
+            });
 
-        if (urlParamField) onConfirm({ data: formData, urlParam });
-        else onConfirm(formData);
+            formData.append("data", JSON.stringify(objectData));
+
+            data = formData;
+        }
+        else {
+            data = objectData;
+        }
+
+        if (urlParamField) onConfirm({ data: data, urlParam });
+        else onConfirm(data);
 
         onClose();
     }
@@ -79,7 +88,7 @@ function CreateModal({ onClose, onConfirm, list }) {
                                     type={item.type}
                                     name={item.name}
                                     value={createForm[item.name]}
-                                    changeHandler={createChangeHandler}
+                                    changeHandler={item.changeHandler || createChangeHandler}
                                     moreClasses={item.moreClasses}
                                     placeholder={item.placeholder}
                                     list={item.list}

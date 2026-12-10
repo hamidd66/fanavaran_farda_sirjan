@@ -71,4 +71,4 @@ class TermSessionOut(BaseModel):
     updated_at: Optional[datetime] = None
 
     contents_count: int = 0
-    user: Optional[UserOut] = None
+    # user: Optional[UserOut] = None

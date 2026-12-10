@@ -74,7 +74,7 @@ function TermsPage() {
     const { course_id, ...filters } = filterForm;
     const courseId = course_id || coursesData?.[0]?.value;
 
-    const { data: TermsData, isLoading, isFetching } = useTableQuery(getTerms, 'getTerms', filters, { course_id: courseId }, { enabled: !!courseId });
+    const { data: termsData, isLoading, isFetching } = useTableQuery(getTerms, 'getTerms', filters, { course_id: courseId }, { enabled: !!courseId });
     const { mutate: deleteTermMutate } = useTableMutation(deleteTerm, 'getTerms');
     const { mutate: editTermMutate } = useTableMutation(editTerm, 'getTerms');
     const { mutate: createTermMutate } = useTableMutation(createTerm, 'getTerms');
@@ -91,7 +91,7 @@ function TermsPage() {
     ];
 
     const tableFilters = [
-        { name: "search", label: "جستجو", placeholder: "نام، کدملی، شماره تلفن، نام کاربری", type: "text" },
+        { name: "search", label: "جستجو", placeholder: "عنوان یا توضیحات", type: "text" },
         { name: "sort", label: "مرتب سازی", type: "list", options: [{ value: "newest", label: "جدید ترین" }, { value: "oldest", label: "قدیمی ترین" }] },
         { name: "is_active", label: "وضعیت ترم", type: "list", options: [{ value: false, label: "غیر فعال" }, { value: true, label: "فعال" }] },
         { name: "course_id", label: "دوره", type: "list", options: coursesData },
@@ -117,7 +117,7 @@ function TermsPage() {
             />
 
             <Table
-                data={TermsData?.terms}
+                data={termsData?.terms}
                 columns={tableColumns}
                 showActions={true}
                 actions={['edit', 'delete']}

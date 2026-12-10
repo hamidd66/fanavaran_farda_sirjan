@@ -77,3 +77,10 @@ export const convertDigits = (value, locale = "fa-IR") => {
         return locale === "fa-IR" ? digits[number] : String(number);
     });
 };
+
+export const formatDuration = minutes => {
+    const hours = Math.floor(minutes / 60);
+    const remainingMinutes = minutes % 60;
+
+    return `${hours.toLocaleString('fa-IR')}:${String(remainingMinutes).padStart(2, '0').replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d])}`;
+}

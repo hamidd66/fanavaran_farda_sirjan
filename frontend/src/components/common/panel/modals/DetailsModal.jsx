@@ -36,7 +36,8 @@ function DetailsModal({ onClose, primaryInfo, list, data }) {
                     <div className="details-cards-grid">
 
                         {list?.map((item, index) => {
-                            let value = getValue(data, item.name);
+                            let rawValue = getValue(data, item.name);
+                            let value = item.render ? item.render(rawValue) : rawValue;
 
                             switch (item.type) {
                                 case "mainImage":

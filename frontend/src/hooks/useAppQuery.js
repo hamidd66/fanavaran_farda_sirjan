@@ -25,9 +25,11 @@ export function useTableQuery(queryFn, queryKeyName, filterForm, params = {}, op
     });
 };
 
-export function useLookupListQuery(queryFn, queryKeyName, dataKey, labelName, options = {}) {
+export function useLookupListQuery(queryFn, queryKeyName, dataKey, labelName, params = {}, options = {}) {
     return useQuery({
-        queryKey: [queryKeyName],
+        queryKey: [queryKeyName, {
+            ...params,
+        }],
         queryFn,
         select: data => data.data[dataKey].map(item => ({
             value: item.id,

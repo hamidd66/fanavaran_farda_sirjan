@@ -21,6 +21,7 @@ const ProfilePage = lazy(() => import("pages/panel/shared/ProfilePage"));
 const CourseCategoriesPage = lazy(() => import("pages/panel/courses/CourseCategoriesPage"));
 const CoursesPage = lazy(() => import("pages/panel/courses/CoursesPage"));
 const TermsPage = lazy(() => import("pages/panel/terms/TermsPage"));
+const TermSessionsPage = lazy(() => import("pages/panel/terms/TermSessionsPage"));
 
 
 function Router() {
@@ -49,6 +50,7 @@ function Router() {
                         <Route path="course-categories" element={<CourseCategoriesPage />} />
                         <Route path="courses" element={<CoursesPage />} />
                         <Route path="terms" element={<TermsPage />} />
+                        <Route path="term-sessions" element={<TermSessionsPage />} />
                     </Route>
 
                     <Route path="admin" element={<RoleGuard role="admin" />}>
@@ -62,12 +64,15 @@ function Router() {
                         <Route path="course-categories" element={<CourseCategoriesPage />} />
                         <Route path="courses" element={<CoursesPage />} />
                         <Route path="terms" element={<TermsPage />} />
+                        <Route path="term-sessions" element={<TermSessionsPage />} />
                     </Route>
 
                     <Route path="teacher" element={<RoleGuard role="teacher" />}>
                         <Route index element={<Navigate to="dashboard" replace />} />
                         <Route path="dashboard" element={<TeacherDashboard />} />
                         <Route path="profile" element={<ProfilePage />} />
+
+                        <Route path="term-sessions" element={<TermSessionsPage />} />
                     </Route>
 
                     <Route path="student" element={<RoleGuard role="student" />}>
