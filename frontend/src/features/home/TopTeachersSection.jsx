@@ -7,7 +7,7 @@ import { Link } from "react-router-dom";
 
 function TopTeachersSection() {
     const { data: teachers, isPending, isError } = useQuery({
-        queryKey: ["getTeachers"],
+        queryKey: ["getPublicTeachers"],
         queryFn: getPublicTeachers,
     })
 

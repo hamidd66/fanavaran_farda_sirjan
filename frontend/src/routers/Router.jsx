@@ -24,6 +24,7 @@ const CoursesPage = lazy(() => import("pages/panel/courses/CoursesPage"));
 const TermsPage = lazy(() => import("pages/panel/terms/TermsPage"));
 const TermSessionsPage = lazy(() => import("pages/panel/terms/TermSessionsPage"));
 const AboutUsPage = lazy(() => import("pages/public/AboutUsPage"));
+const InstructorsPage = lazy(() => import("pages/public/InstructorsPage"));
 
 
 function Router() {
@@ -35,6 +36,7 @@ function Router() {
                     <Route path="/login" element={<LoginPage />} />
                     <Route path="/user-details/:id" element={<UserDetailsPage />} />
                     <Route path="/about-us" element={<AboutUsPage />} />
+                    <Route path="/instructors" element={<InstructorsPage />} />
                 </Route>
 
                 <Route path="/panel" element={<PanelLayout />}>

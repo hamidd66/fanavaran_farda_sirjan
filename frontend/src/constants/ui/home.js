@@ -8,7 +8,7 @@ export const navLinks = [
     { title: 'فرصت های شغلی', href: '/jobs' },
     { title: 'استعداد یابی', href: '/talent' },
     { title: 'مقالات', href: '/articles' },
-    { title: 'مدرسین', href: '/teachers' },
+    { title: 'مدرسین', href: '/instructors' },
     { title: 'درباره ما', href: '/about-us' },
 ];
 
