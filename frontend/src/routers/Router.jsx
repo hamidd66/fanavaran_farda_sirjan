@@ -1,6 +1,7 @@
 import { lazy, Suspense } from "react"
 import { Navigate, Route, Routes } from "react-router-dom"
 
+import PageLoader from "components/common/loaders/PageLoader"
 import RoleGuard from "guards/RoleGuard"
 import DefaultPanelRedirect from "guards/DefaultPanelRedirect"
 import MainLayout from "layouts/public/MainLayout"
@@ -14,9 +15,9 @@ const AdminDashboard = lazy(() => import("pages/panel/admin/AdminDashboard"));
 const TeacherDashboard = lazy(() => import("pages/panel/teacher/TeacherDashboard"));
 const StudentDashboard = lazy(() => import("pages/panel/student/StudentDashboard"));
 const OwnerDashboard = lazy(() => import("pages/panel/owner/OwnerDashboard"));
-const StudentsManagementPage = lazy(() => import("pages/panel/management/StudentsManagementPage"));
-const TeachersManagementPage = lazy(() => import("pages/panel/management/TeachersManagementPage"));
-const AdminsManagementPage = lazy(() => import("pages/panel/management/AdminsManagementPage"));
+const StudentsManagementPage = lazy(() => import("pages/panel/user-management/StudentsManagementPage"));
+const TeachersManagementPage = lazy(() => import("pages/panel/user-management/TeachersManagementPage"));
+const AdminsManagementPage = lazy(() => import("pages/panel/user-management/AdminsManagementPage"));
 const ProfilePage = lazy(() => import("pages/panel/shared/ProfilePage"));
 const CourseCategoriesPage = lazy(() => import("pages/panel/courses/CourseCategoriesPage"));
 const CoursesPage = lazy(() => import("pages/panel/courses/CoursesPage"));
@@ -26,7 +27,7 @@ const TermSessionsPage = lazy(() => import("pages/panel/terms/TermSessionsPage")
 
 function Router() {
     return (
-        <Suspense fallback={<p>در حال بارگذاری صفحه ...</p>}>
+        <Suspense fallback={<PageLoader />}>
             <Routes>
                 <Route element={<MainLayout />}>
                     <Route index element={<HomePage />} />

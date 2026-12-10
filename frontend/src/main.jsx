@@ -9,7 +9,9 @@ import "styles/bootstrap-custom.css"
 import "styles/index.css";
 
 createRoot(document.getElementById('root')).render(
-  // <StrictMode>
+  <StrictMode>
     <App />
-  // </StrictMode>,
-)
+  </StrictMode>,
+);
+
+document.getElementById('initial-loader')?.remove();

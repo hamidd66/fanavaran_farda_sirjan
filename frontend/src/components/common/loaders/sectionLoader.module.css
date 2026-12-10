@@ -1,0 +1,40 @@
+.loaderParent {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.initialLoader {
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    width: 100%;
+    height: 100%;
+    padding: 15px;
+}
+
+.quarterRing {
+    --duration: 0.8s;
+
+    border-style: solid;
+    border-color: transparent;
+    border-top-color: var(--color-primary);
+    border-right-color: var(--color-primary);
+    border-radius: 50%;
+
+    animation: quarter-ring-spin var(--duration) linear infinite;
+}
+
+@keyframes quarter-ring-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .quarter-ring {
+        animation-duration: 3s;
+    }
+}

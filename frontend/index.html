@@ -2,15 +2,51 @@
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fanavaran Farda</title>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fanavaran Farda</title>
+    <style>
+        #initial-loader {
+            position: fixed;
+            inset: 0;
+            z-index: 999999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+            height: 100dvh;
+        }
+
+        #lottie-loader {
+            width: 50%;
+            height: 50%;
+        }
+    </style>
 </head>
 
 <body dir="rtl">
-  <div id="root"></div>
-  <script type="module" src="/src/main.jsx"></script>
+
+    <div id="initial-loader">
+        <div id="lottie-loader"></div>
+    </div>
+
+    <div id="root"></div>
+
+
+    <script type="module">
+        import lottie from 'lottie-web';
+
+        lottie.loadAnimation({
+            container: document.getElementById('lottie-loader'),
+            renderer: 'svg',
+            loop: true,
+            autoplay: true,
+            path: '/lotties/pageLoader.json'
+        });
+    </script>
+    <script type="module" src="/src/main.jsx"></script>
+
 </body>
 
 </html>

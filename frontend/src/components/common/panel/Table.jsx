@@ -3,6 +3,7 @@ import { FiEdit2, FiTrash2 } from 'react-icons/fi';
 import { Button } from 'react-bootstrap';
 
 import { getValue } from 'utils/objects';
+import SectionLoader from '../loaders/SectionLoader';
 import './table.css';
 
 const ConfirmModal = lazy(() => import('./modals/ConfirmModal'))
@@ -148,7 +149,7 @@ function Table({
                     </div>
 
                     {isLoading ? (
-                        <p>درحال گرفتن داده ها...</p>
+                        <SectionLoader size="35px" thickness="3px" />
                     ) : (
                         <table className="reusable-table text-center">
 
@@ -166,7 +167,7 @@ function Table({
                             <tbody>
                                 {isFetching ? (
                                     <tr>
-                                        <td colSpan={selectedColumns.length + (showActions ? 1 : 0)} className="reusable-table-empty">در انتظار فیلتر جدید</td>
+                                        <td colSpan={selectedColumns.length + (showActions ? 1 : 0)} className="reusable-table-empty"><SectionLoader size="35px" thickness="3px" /></td>
                                     </tr>
                                 ) : (
                                     <>
