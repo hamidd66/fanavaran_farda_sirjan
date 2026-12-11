@@ -26,6 +26,7 @@ const TermSessionsPage = lazy(() => import("pages/panel/terms/TermSessionsPage")
 const AboutUsPage = lazy(() => import("pages/public/AboutUsPage"));
 const InstructorsPage = lazy(() => import("pages/public/InstructorsPage"));
 const PublicCoursesPage = lazy(() => import("pages/public/PublicCoursesPage"));
+const NotFoundPage = lazy(() => import("pages/shared/NotFoundPage"));
 
 
 function Router() {
@@ -40,7 +41,7 @@ function Router() {
                     <Route path="/instructors" element={<InstructorsPage />} />
                     <Route path="/courses" element={<PublicCoursesPage />} />
 
-                    <Route path="*" element={<h1>صفحه موردنظر پیدا نشد!</h1>} />
+                    <Route path="*" element={<NotFoundPage />} />
                 </Route>
 
                 <Route path="/panel" element={<PanelLayout />}>
@@ -90,11 +91,11 @@ function Router() {
                         <Route path="profile" element={<ProfilePage />} />
                     </Route>
 
-                    <Route path="*" element={<h1>صفحه موردنظر پیدا نشد!</h1>} />
+                    <Route path="*" element={<NotFoundPage />} />
 
                 </Route>
 
-                <Route path="*" element={<h1>صفحه موردنظر پیدا نشد!</h1>} />
+                <Route path="*" element={<NotFoundPage />} />
             </Routes>
         </Suspense>
     )

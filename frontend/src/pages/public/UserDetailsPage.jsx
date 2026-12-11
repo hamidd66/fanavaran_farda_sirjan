@@ -7,6 +7,7 @@ import { BsAwardFill, BsChatLeftDots, BsChatSquareQuote, BsCheck, BsFillPatchChe
 import { getUserById } from "services/user";
 import { userInformation } from "constants/ui/home";
 import { genders } from "constants/enums";
+import PageLoader from "components/common/loaders/PageLoader";
 import "./userDetailsPage.css";
 
 
@@ -16,13 +17,15 @@ export default function UserDetailsPage() {
     const { data: userData, isPending } = useQuery({
         queryKey: ["getUser", params.id],
         queryFn: getUserById,
+        meta: { skipGlobalError: true },
     })
 
     useLayoutEffect(() => {
         window.scrollTo(0, 0);
     }, []);
 
-    if (isPending || !userData) return null
+    if (isPending) return <PageLoader />
+    if (!userData) return <p className="fs-2 text-center mt-5 pt-5 fw-bolder text-body-tertiary">کاربر مورد نظر پیدا نشد !</p>
     return (
         <div className="user-details-wrapper">
             <section className="user-details-page-content py-4 py-lg-5">
@@ -37,7 +40,7 @@ export default function UserDetailsPage() {
                             <div className="row align-items-end g-4">
                                 <div className="col-lg-7">
                                     <div className="d-flex flex-column flex-sm-row align-items-center align-items-sm-end text-center text-sm-start gap-3 gap-sm-4">
-                                      
+
                                         <div className="user-avatar-frame position-relative">
                                             <img src={userData.files?.[0].url} alt={userData.person.first_name} className="user-avatar-image" />
                                             <span className="user-status-indicator online" title="کاربر تایید شده و فعال">
@@ -193,7 +196,7 @@ export default function UserDetailsPage() {
                             </div>
                         </div>
                     </div>
-                    
+
                 </div>
             </section>
         </div>

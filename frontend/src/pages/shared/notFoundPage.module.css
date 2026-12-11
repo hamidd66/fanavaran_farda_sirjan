@@ -1,0 +1,399 @@
+.notFoundPage {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: #fbfcff;
+    color: #19233f;
+    isolation: isolate;
+}
+
+.notFoundPage .container {
+    position: relative;
+    z-index: 2;
+}
+
+/* Background */
+
+.notFoundShape {
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.shapeTop {
+    width: 430px;
+    height: 430px;
+    top: -280px;
+    right: -130px;
+    background: #eaf0ff;
+    filter: blur(2px);
+}
+
+.shapeBottom {
+    width: 500px;
+    height: 500px;
+    bottom: -370px;
+    left: -180px;
+    background: #edf3ff;
+}
+
+/* Content */
+
+.notFoundContent {
+    max-width: 520px;
+    margin: auto;
+    padding: 35px 15px;
+}
+
+.notFoundLabel {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 15px;
+    border-radius: 30px;
+    background: #edf2ff;
+    color: #4778ed;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.notFoundLabel span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #4778ed;
+    box-shadow: 0 0 0 4px #dce6ff;
+}
+
+.notFoundTitle {
+    margin: 22px 0 15px;
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 800;
+    line-height: 1.5;
+    color: #19233f;
+}
+
+.notFoundDescription {
+    max-width: 470px;
+    margin: 0;
+    color: #778198;
+    font-size: 16px;
+    line-height: 2.2;
+}
+
+.notFoundHomeBtn,
+.notFoundBackBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 52px;
+    padding: 12px 22px;
+    border-radius: 14px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.25s ease;
+}
+
+.notFoundHomeBtn {
+    border: 1px solid #4778ed;
+    background: #4778ed;
+    color: #fff;
+    box-shadow: 0 8px 20px #4778ed30;
+}
+
+.notFoundHomeBtn:hover {
+    background: #3265dc;
+    border-color: #3265dc;
+    color: #fff;
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px #4778ed40;
+}
+
+.notFoundBackBtn {
+    border: 1px solid #dce3f0;
+    background: #fff;
+    color: #66728a;
+}
+
+.notFoundBackBtn:hover {
+    border-color: #4778ed;
+    background: #f4f7ff;
+    color: #4778ed;
+    transform: translateY(-3px);
+}
+
+.notFoundHint {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 35px;
+    color: #929bb0;
+    font-size: 13px;
+}
+
+.notFoundHint span {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border: 1px solid #dce4f5;
+    border-radius: 50%;
+    color: #7394e7;
+    font-weight: 700;
+}
+
+/* Illustration */
+
+.notFoundVisual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 450px;
+    isolation: isolate;
+}
+
+.notFoundNumber {
+    position: relative;
+    z-index: 1;
+    color: #4778ed;
+    font-size: clamp(150px, 22vw, 270px);
+    font-weight: 900;
+    letter-spacing: -15px;
+    line-height: 1;
+    text-shadow: 0 18px 30px #4778ed25;
+    user-select: none;
+}
+
+.notFoundGround {
+    position: absolute;
+    z-index: -1;
+    bottom: 75px;
+    width: 75%;
+    height: 35px;
+    border-radius: 50%;
+    background: #e8efff;
+    filter: blur(3px);
+}
+
+.notFoundGlass {
+    position: absolute;
+    z-index: 2;
+    left: 12%;
+    bottom: 95px;
+    display: grid;
+    place-items: center;
+    width: 95px;
+    height: 95px;
+    border: 9px solid #a8c1ff;
+    border-radius: 50%;
+    background: #ffffffaa;
+    color: #4778ed;
+    font-size: 42px;
+    box-shadow: 0 10px 25px #4778ed20;
+    transform: rotate(-20deg);
+}
+
+.notFoundPlanet {
+    position: absolute;
+    right: 12%;
+    top: 90px;
+    display: grid;
+    place-items: center;
+    width: 65px;
+    height: 65px;
+    border-radius: 22px;
+    background: #e9efff;
+    color: #4778ed;
+    font-size: 30px;
+    transform: rotate(12deg);
+    animation: notFoundFloat 4s ease-in-out infinite;
+}
+
+.notFoundQuestion {
+    position: absolute;
+    top: 35px;
+    left: 23%;
+    display: grid;
+    place-items: center;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: #4778ed;
+    color: #fff;
+    font-size: 38px;
+    font-weight: 800;
+    box-shadow: 0 12px 25px #4778ed35;
+    animation: notFoundFloat 3.5s ease-in-out infinite;
+}
+
+.notFoundOrbit {
+    position: absolute;
+    z-index: -1;
+    width: 330px;
+    height: 330px;
+    border: 1px dashed #d2defa;
+    border-radius: 50%;
+}
+
+.orbitDot {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #8eafff;
+}
+
+.dotOne {
+    top: 25px;
+    right: 45px;
+}
+
+.dotTwo {
+    bottom: 50px;
+    left: 15px;
+    width: 8px;
+    height: 8px;
+    background: #a8d9d1;
+}
+
+.dotThree {
+    top: 50%;
+    left: -6px;
+    background: #ffd38a;
+}
+
+@keyframes notFoundFloat {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(10deg);
+    }
+
+    50% {
+        transform: translateY(-13px) rotate(15deg);
+    }
+}
+
+/* Responsive */
+
+@media (max-width: 991.98px) {
+    .notFoundContent {
+        text-align: center;
+        padding-bottom: 0;
+    }
+
+    .notFoundDescription {
+        margin-inline: auto;
+    }
+
+    .notFoundActions {
+        justify-content: center;
+    }
+
+    .notFoundHint {
+        justify-content: center;
+    }
+
+    .notFoundVisual {
+        min-height: 350px;
+    }
+
+    .notFoundNumber {
+        font-size: clamp(150px, 30vw, 220px);
+    }
+
+    .notFoundGround {
+        bottom: 55px;
+    }
+
+    .notFoundGlass {
+        bottom: 75px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .notFoundContent {
+        padding-inline: 5px;
+    }
+
+    .notFoundTitle {
+        font-size: 32px;
+    }
+
+    .notFoundDescription {
+        font-size: 14px;
+    }
+
+    .notFoundVisual {
+        min-height: 270px;
+    }
+
+    .notFoundNumber {
+        font-size: 145px;
+        letter-spacing: -9px;
+    }
+
+    .notFoundOrbit {
+        width: 230px;
+        height: 230px;
+    }
+
+    .notFoundQuestion {
+        top: 5px;
+        left: 15%;
+        width: 48px;
+        height: 48px;
+        font-size: 28px;
+    }
+
+    .notFoundPlanet {
+        top: 45px;
+        right: 8%;
+        width: 48px;
+        height: 48px;
+        font-size: 23px;
+    }
+
+    .notFoundGlass {
+        left: 5%;
+        bottom: 45px;
+        width: 65px;
+        height: 65px;
+        border-width: 6px;
+        font-size: 28px;
+    }
+
+    .notFoundGlass::after {
+        height: 45px;
+        bottom: -42px;
+        width: 9px;
+    }
+
+    .notFoundGround {
+        bottom: 35px;
+    }
+
+    .notFoundHomeBtn,
+    .notFoundBackBtn {
+        flex: 1 1 100%;
+    }
+
+    .notFoundHint {
+        font-size: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .notFoundPage *,
+    .notFoundPage *::before,
+    .notFoundPage *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
